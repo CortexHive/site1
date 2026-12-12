@@ -278,22 +278,22 @@ export default function Portfolio() {
       : REAL_PROJECTS.filter((p) => p.categories.includes(selectedCategory));
 
   return (
-    <section id="portfolio" className="py-20 sm:py-28 bg-white border-b border-[#DCE6F2] relative">
+    <section id="portfolio" className="py-14 sm:py-16 bg-white border-b border-black/[0.07] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-10 border-b border-[#DCE6F2]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 mb-10 border-b border-black/[0.07]">
           <div className="lg:col-span-7 space-y-3">
-            <div className="inline-flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#143A6B]">
-              <span className="w-6 h-[1px] bg-[#143A6B]" />
+            <div className="inline-flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#2563EB]">
+              <span className="w-6 h-[1px] bg-[#0B0D12]" />
               <span>Selected Work &amp; Owned Products</span>
             </div>
-            <h2 className="font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[46px] font-normal text-[#0A1628] leading-[1.08]">
+            <h2 className="font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[46px] font-normal text-[#0B0D12] leading-[1.08]">
               Built, shipped, and{" "}
-              <em className="italic text-[#143A6B]">running live.</em>
+              <em className="italic text-[#2563EB]">running live.</em>
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-sm sm:text-[15px] text-[#33475F] leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-[#525866] leading-relaxed">
               Alongside our client websites and software engagements, CortexHive builds and operates its own digital products — demonstrating genuine end-to-end engineering capability.
             </p>
           </div>
@@ -310,8 +310,8 @@ export default function Portfolio() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded text-xs font-medium transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#08182E] text-white font-semibold"
-                    : "bg-[#F4F7FB] text-[#33475F] hover:text-[#0A1628] border border-[#DCE6F2]"
+                    ? "bg-[#0B0D12] text-white font-semibold"
+                    : "bg-[#F5F6F8] text-[#525866] hover:text-[#0B0D12] border border-black/[0.07]"
                 }`}
               >
                 {cat}
@@ -330,17 +330,17 @@ export default function Portfolio() {
             return (
               <div
                 key={project.id}
-                className={`bg-white rounded-md border border-[#DCE6F2] overflow-hidden flex flex-col justify-between hover:border-[#143A6B]/50 shadow-subtle hover:shadow-editorial transition-all duration-300 group ${
+                className={`bg-white rounded-md border border-black/[0.07] overflow-hidden flex flex-col justify-between hover:border-[#0B0D12]/50 shadow-subtle hover:shadow-editorial transition-all duration-300 group ${
                   isFeaturedWide ? "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12" : ""
                 }`}
               >
                 {/* Oversized Project Visual Preview */}
                 <div
-                  className={`bg-[#EDF3FA] border-b border-[#DCE6F2] p-4 sm:p-5 ${
+                  className={`bg-[#F5F6F8] border-b border-black/[0.07] p-4 sm:p-5 ${
                     isFeaturedWide ? "lg:col-span-7 lg:border-b-0 lg:border-r lg:p-6 flex flex-col justify-center" : ""
                   }`}
                 >
-                  <div className="relative aspect-[16/9] w-full rounded overflow-hidden border border-[#DCE6F2] bg-white">
+                  <div className="relative aspect-[16/9] w-full rounded overflow-hidden border border-black/[0.07] bg-white">
                     <Image
                       src={`/projects/${project.id}.webp`}
                       alt={`${project.title} — ${project.tagline}`}
@@ -357,12 +357,12 @@ export default function Portfolio() {
                     {project.interfacePreview.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="px-3 py-2 rounded bg-white border border-[#DCE6F2] flex items-center justify-between gap-2"
+                        className="px-3 py-2 rounded bg-white border border-black/[0.07] flex items-center justify-between gap-2"
                       >
-                        <span className="font-mono text-[9.5px] font-medium uppercase tracking-wider text-[#61758F] truncate">
+                        <span className="font-mono text-[9.5px] font-medium uppercase tracking-wider text-[#8A909E] truncate">
                           {m.label}
                         </span>
-                        <span className="text-xs font-semibold text-[#0A1628] whitespace-nowrap">
+                        <span className="text-xs font-semibold text-[#0B0D12] whitespace-nowrap">
                           {m.value}
                         </span>
                       </div>
@@ -381,10 +381,10 @@ export default function Portfolio() {
                       <span
                         className={`font-mono text-[10px] font-medium uppercase tracking-[0.12em] px-2.5 py-1 rounded-sm ${
                           isOwned
-                            ? "bg-[#E8EFF4] text-[#143A6B]"
+                            ? "bg-[#E8EFF4] text-[#2563EB]"
                             : isClient
-                            ? "bg-[#EDF3FA] text-[#143A6B]"
-                            : "bg-[#EDF3FA] text-[#33475F]"
+                            ? "bg-[#F5F6F8] text-[#2563EB]"
+                            : "bg-[#F5F6F8] text-[#525866]"
                         }`}
                       >
                         {project.classification}
@@ -394,7 +394,7 @@ export default function Portfolio() {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#143A6B] hover:text-[#0A1628] transition-colors"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#0B0D12] transition-colors"
                         >
                           <span>Live Site</span>
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -402,20 +402,20 @@ export default function Portfolio() {
                       )}
                     </div>
 
-                    <h3 className="font-extrabold tracking-[-0.03em] text-2xl sm:text-[28px] font-normal text-[#0A1628] mb-1.5 group-hover:text-[#143A6B] transition-colors">
+                    <h3 className="font-extrabold tracking-[-0.03em] text-2xl sm:text-[28px] font-normal text-[#0B0D12] mb-1.5 group-hover:text-[#2563EB] transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs font-medium text-[#143A6B] mb-3">
+                    <p className="text-xs font-medium text-[#2563EB] mb-3">
                       {project.tagline}
                     </p>
-                    <p className="text-xs sm:text-[13.5px] text-[#33475F] leading-relaxed mb-4">
+                    <p className="text-xs sm:text-[13.5px] text-[#525866] leading-relaxed mb-4">
                       {project.summary}
                     </p>
 
                     <div className="space-y-1.5 mb-4">
                       {project.keyFeatures.slice(0, 2).map((feat, i) => (
-                        <div key={i} className="flex items-start gap-2 text-xs text-[#33475F]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#143A6B] flex-shrink-0 mt-0.5" />
+                        <div key={i} className="flex items-start gap-2 text-xs text-[#525866]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] flex-shrink-0 mt-0.5" />
                           <span>{feat}</span>
                         </div>
                       ))}
@@ -423,12 +423,12 @@ export default function Portfolio() {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="pt-4 mt-2 border-t border-[#DCE6F2] space-y-3.5">
+                  <div className="pt-4 mt-2 border-t border-black/[0.07] space-y-3.5">
                     <div className="flex flex-wrap gap-1.5">
                       {project.techStack.map((tech) => (
                         <span
                           key={tech}
-                          className="font-mono px-2 py-0.5 rounded-sm bg-[#F4F7FB] border border-[#DCE6F2] text-[10px] font-medium text-[#33475F]"
+                          className="font-mono px-2 py-0.5 rounded-sm bg-[#F5F6F8] border border-black/[0.07] text-[10px] font-medium text-[#525866]"
                         >
                           {tech}
                         </span>
@@ -439,7 +439,7 @@ export default function Portfolio() {
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="flex-1 py-2.5 px-4 rounded bg-[#08182E] hover:bg-[#143A6B] text-white text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer"
+                        className="flex-1 py-2.5 px-4 rounded bg-[#0B0D12] hover:bg-[#0B0D12] text-white text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer"
                       >
                         <span>View Case Study</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -450,7 +450,7 @@ export default function Portfolio() {
                           href={project.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-2.5 rounded border border-[#C5D6EA] hover:border-[#143A6B] text-[#33475F] hover:text-[#143A6B] transition-colors bg-white"
+                          className="p-2.5 rounded border border-[#C5D6EA] hover:border-[#0B0D12] text-[#525866] hover:text-[#2563EB] transition-colors bg-white"
                           title={`Visit ${project.title}`}
                           aria-label={`Visit ${project.title} live website`}
                         >

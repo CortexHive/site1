@@ -183,18 +183,18 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-[#F4F7FB] border-t border-[#DCE6F2] relative">
+    <section id="contact" className="py-12 sm:py-16 bg-[#F5F6F8] border-t border-black/[0.07] relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span className="font-mono text-[11px] font-medium text-[#143A6B] uppercase tracking-[0.14em] mb-3 block">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-8">
+          <span className="font-mono text-[11px] font-medium text-[#2563EB] uppercase tracking-[0.14em] mb-3 block">
             Start Your Project
           </span>
-          <h2 className="font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0A1628] tracking-[-0.02em] leading-[1.08] mb-3">
+          <h2 className="font-extrabold tracking-[-0.03em] text-3xl sm:text-4xl lg:text-[42px] font-normal text-[#0B0D12] tracking-[-0.02em] leading-[1.08] mb-3">
             Request a Free{" "}
-            <span className="italic text-[#143A6B]">Consultation or Quote.</span>
+            <span className="italic text-[#2563EB]">Consultation or Quote.</span>
           </h2>
-          <p className="text-[#33475F] text-xs sm:text-base leading-relaxed">
+          <p className="text-[#525866] text-xs sm:text-base leading-relaxed">
             Tell us a little about your business and what you need. We review every enquiry and reply within 24 hours with clear next steps.
           </p>
         </div>
@@ -205,59 +205,59 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
             href={SITE_CONFIG.getWhatsAppLink("consultation")}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-4 rounded-md bg-white hover:bg-[#EDF3FA]/70 border border-[#DCE6F2] hover:border-[#143A6B]/40 transition-all flex items-center gap-3"
+            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.15] transition-all flex items-center gap-3"
           >
-            <div className="w-10 h-10 rounded-md bg-[#143A6B] text-white flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
               <MessageSquare className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0A1628]">WhatsApp Us</div>
-              <div className="font-mono text-[11px] text-[#61758F] truncate">{SITE_CONFIG.phoneDisplay}</div>
+              <div className="text-xs font-semibold text-[#0B0D12]">WhatsApp Us</div>
+              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.phoneDisplay}</div>
             </div>
           </a>
 
           <a
             href={`tel:${SITE_CONFIG.phone}`}
-            className="p-4 rounded-md bg-white hover:bg-[#EDF3FA]/70 border border-[#DCE6F2] hover:border-[#143A6B]/40 transition-all flex items-center gap-3"
+            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.15] transition-all flex items-center gap-3"
           >
-            <div className="w-10 h-10 rounded-md bg-[#143A6B] text-white flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
               <Phone className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0A1628]">Call Us</div>
-              <div className="font-mono text-[11px] text-[#61758F] truncate">{SITE_CONFIG.phoneDisplay}</div>
+              <div className="text-xs font-semibold text-[#0B0D12]">Call Us</div>
+              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.phoneDisplay}</div>
             </div>
           </a>
 
           <a
             href={`mailto:${SITE_CONFIG.email}?subject=Project%20Enquiry%20-%20CortexHive`}
-            className="p-4 rounded-md bg-white hover:bg-[#EDF3FA]/70 border border-[#DCE6F2] hover:border-[#143A6B]/35 transition-all flex items-center gap-3"
+            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.14] transition-all flex items-center gap-3"
           >
-            <div className="w-10 h-10 rounded-md bg-[#08182E] text-white flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
               <Mail className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0A1628]">Email Us</div>
-              <div className="font-mono text-[11px] text-[#61758F] truncate">{SITE_CONFIG.email}</div>
+              <div className="text-xs font-semibold text-[#0B0D12]">Email Us</div>
+              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.email}</div>
             </div>
           </a>
         </div>
 
         {/* Form Card */}
-        <div className="bg-white rounded-md p-5 sm:p-8 md:p-10 border border-[#DCE6F2] shadow-subtle max-w-3xl mx-auto">
+        <div className="bg-white rounded-md p-5 sm:p-8 md:p-10 border border-black/[0.07] shadow-subtle max-w-3xl mx-auto">
           {/* Tab Selector */}
           <div className="flex items-center justify-center mb-6 sm:mb-8">
-            <div className="inline-flex p-1 rounded-md bg-[#EDF3FA] border border-[#DCE6F2] w-full sm:w-auto">
+            <div className="inline-flex p-1 rounded-md bg-[#F5F6F8] border border-black/[0.07] w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setActiveTab("consultation")}
                 className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-xs font-medium transition-all cursor-pointer ${
                   activeTab === "consultation"
-                    ? "bg-white text-[#0A1628] shadow-2xs"
-                    : "text-[#33475F] hover:text-[#0A1628]"
+                    ? "bg-white text-[#0B0D12] shadow-2xs"
+                    : "text-[#525866] hover:text-[#0B0D12]"
                 }`}
               >
-                <Calendar className="w-3.5 h-3.5 text-[#143A6B]" />
+                <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span>Book Free Consultation</span>
               </button>
               <button
@@ -265,11 +265,11 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
                 onClick={() => setActiveTab("brief")}
                 className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm text-xs font-medium transition-all cursor-pointer ${
                   activeTab === "brief"
-                    ? "bg-white text-[#0A1628] shadow-2xs"
-                    : "text-[#33475F] hover:text-[#0A1628]"
+                    ? "bg-white text-[#0B0D12] shadow-2xs"
+                    : "text-[#525866] hover:text-[#0B0D12]"
                 }`}
               >
-                <Mail className="w-3.5 h-3.5 text-[#143A6B]" />
+                <Mail className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span>Send Written Enquiry</span>
               </button>
             </div>

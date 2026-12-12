@@ -8,24 +8,35 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#051122] border-t border-[#C69B3A]/20 pt-16 sm:pt-20 pb-20 sm:pb-14 relative overflow-hidden text-xs sm:text-sm text-blue-100/75">
+    <footer className="bg-[#0B0D12] border-t border-white/10 pt-16 sm:pt-20 pb-20 sm:pb-14 relative overflow-hidden text-xs sm:text-sm text-blue-100/75">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           {/* Column 1: Brand & Contact */}
           <div className="lg:col-span-1 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 group" aria-label="CortexHive Home">
-              <div className="w-9 h-9 rounded-lg bg-[#143A6B] flex items-center justify-center text-white border border-[#C69B3A]/40 group-hover:bg-[#C69B3A] transition-colors flex-shrink-0">
-                <svg className="w-4 h-4 fill-none stroke-current stroke-[2]" viewBox="0 0 24 24">
-                  <path d="M12 2L2 7v10l10 5 10-5V7L12 2z" />
-                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            <Link href="/" className="inline-flex items-center gap-3 group" aria-label="CortexHive Home">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#172554] to-[#2563EB] flex items-center justify-center text-white ring-1 ring-inset ring-white/20 group-hover:scale-[1.03] transition-transform flex-shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 2.5L20 7.1V16.9L12 21.5L4 16.9V7.1L12 2.5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M12 7L16.3 9.5V14.5L12 17L7.7 14.5V9.5L12 7Z"
+                    stroke="#93C5FD"
+                    strokeWidth="1.4"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="12" cy="12" r="2.2" fill="#FFFFFF" />
                 </svg>
               </div>
               <div className="flex flex-col">
-                <span className="text-base font-extrabold tracking-[-0.02em] text-white leading-none">
-                  CORTEX<span className="text-[#D4AF37]">HIVE</span>
+                <span className="text-[17px] font-extrabold tracking-[-0.03em] text-white leading-none">
+                  Cortex<span className="text-[#60A5FA]">Hive</span>
                 </span>
-                <span className="font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-blue-200/60 mt-1 leading-none">
-                  Websites, AI &amp; Software
+                <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em] text-blue-200/65 mt-1 leading-none">
+                  Websites &bull; AI &bull; Software
                 </span>
               </div>
             </Link>

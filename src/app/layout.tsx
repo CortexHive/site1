@@ -7,6 +7,7 @@ import ChatbotWidget from "@/components/chatbot-widget";
 import ScrollToTop from "@/components/scroll-to-top";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
 import ConsultationModal from "@/components/consultation-modal";
+import { ScrollProgressBar } from "@/components/motion-primitives";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -209,8 +210,9 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#33475F] antialiased min-h-screen flex flex-col justify-between selection:bg-[#143A6B] selection:text-white overflow-x-hidden`}
+        className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#525866] antialiased min-h-screen flex flex-col justify-between selection:bg-[#0B0D12] selection:text-white overflow-x-hidden`}
       >
+        <ScrollProgressBar />
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />

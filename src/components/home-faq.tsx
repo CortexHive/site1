@@ -73,7 +73,7 @@ export default function HomeFaq() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-28 bg-[#F4F7FB] border-b border-[#DCE6F2] relative overflow-hidden"
+      className="py-14 sm:py-16 bg-[#F5F6F8] border-b border-black/[0.07] relative overflow-hidden"
     >
       <script
         type="application/ld+json"
@@ -83,7 +83,7 @@ export default function HomeFaq() {
       {/* Subtle architectural metallic ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(20,58,107,0.06)_0%,rgba(198,155,58,0.04)_45%,transparent_72%)]"
+        className="pointer-events-none absolute -bottom-32 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(20,58,107,0.06)_0%,rgba(37,99,235,0.04)_45%,transparent_72%)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -91,26 +91,26 @@ export default function HomeFaq() {
           {/* Left 5 Columns: Sticky Editorial Header + Metallic Blue Concierge Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             <div className="space-y-3.5">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#DCE6F2] font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#143A6B] shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#C69B3A]" />
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.07] font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-[#0B0D12]" />
                 <span>Frequently Asked Questions</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0A1628] tracking-[-0.03em] leading-[1.08]">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0B0D12] tracking-[-0.03em] leading-[1.08]">
                 Straightforward answers before you{" "}
-                <span className="text-[#143A6B]">begin.</span>
+                <span className="text-[#2563EB]">begin.</span>
               </h2>
 
-              <p className="text-sm sm:text-[15.5px] text-[#33475F] leading-relaxed">
+              <p className="text-sm sm:text-[15.5px] text-[#525866] leading-relaxed">
                 Clear, transparent details on website packages, domains, AI receptionist usage, custom software timelines, and code ownership.
               </p>
             </div>
 
             {/* Luxury Metallic Blue Studio Concierge Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#08182E] via-[#0F2D56] to-[#051122] border border-[#C69B3A]/30 p-6 sm:p-7 text-white shadow-editorial space-y-5">
+            <div className="rounded-2xl bg-gradient-to-br from-[#0B0D12] via-[#131824] to-[#0B0D12] border border-white/10 p-6 sm:p-7 text-white shadow-editorial space-y-5">
               <div className="flex items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#F4E3B2]">
-                  <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200">
+                  <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />
                   <span>Direct UK Engineering Team</span>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-blue-200/80 bg-white/10 px-2.5 py-1 rounded-full">
@@ -120,7 +120,7 @@ export default function HomeFaq() {
 
               <div className="grid grid-cols-3 gap-2.5 pt-1">
                 <div className="rounded-xl bg-white/[0.06] border border-white/10 p-3">
-                  <div className="text-base font-extrabold text-[#D4AF37]">£99</div>
+                  <div className="text-base font-extrabold text-[#60A5FA]">£99</div>
                   <div className="font-mono text-[9.5px] uppercase tracking-wider text-blue-100/70 mt-0.5">
                     Starting Site
                   </div>
@@ -147,7 +147,7 @@ export default function HomeFaq() {
                 <button
                   type="button"
                   onClick={() => openConsultationModal()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#C69B3A] hover:bg-[#B5892E] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-white hover:bg-[#2563EB] text-[#0B0D12] hover:text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   <span>Book Consultation</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export default function HomeFaq() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold transition-colors"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#60A5FA]" />
                   <span>WhatsApp</span>
                 </a>
               </div>
@@ -167,7 +167,7 @@ export default function HomeFaq() {
                 <span>Prefer email or a detailed brief?</span>
                 <Link
                   href="/contact"
-                  className="font-semibold text-[#F4E3B2] hover:text-white inline-flex items-center gap-1 transition-colors"
+                  className="font-semibold text-blue-200 hover:text-white inline-flex items-center gap-1 transition-colors"
                 >
                   <span>Contact Page</span>
                   <ArrowRight className="w-3 h-3" />
@@ -186,8 +186,8 @@ export default function HomeFaq() {
                   key={faq.q}
                   className={`rounded-2xl border transition-all duration-200 ${
                     isOpen
-                      ? "bg-white border-[#143A6B]/35 shadow-subtle"
-                      : "bg-white/90 border-[#DCE6F2] hover:border-[#143A6B]/25 hover:bg-white"
+                      ? "bg-white border-black/[0.14] shadow-subtle"
+                      : "bg-white/90 border-black/[0.07] hover:border-black/[0.1] hover:bg-white"
                   }`}
                 >
                   <button
@@ -200,8 +200,8 @@ export default function HomeFaq() {
                       <span
                         className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-lg flex-shrink-0 transition-colors ${
                           isOpen
-                            ? "bg-[#143A6B] text-white"
-                            : "bg-[#EDF3FA] text-[#143A6B] group-hover:bg-[#143A6B]/15"
+                            ? "bg-[#0B0D12] text-white"
+                            : "bg-[#F5F6F8] text-[#2563EB] group-hover:bg-[#0B0D12]/15"
                         }`}
                       >
                         {num}
@@ -209,8 +209,8 @@ export default function HomeFaq() {
                       <span
                         className={`text-sm sm:text-[15.5px] font-bold leading-snug transition-colors ${
                           isOpen
-                            ? "text-[#143A6B]"
-                            : "text-[#0A1628] group-hover:text-[#143A6B]"
+                            ? "text-[#2563EB]"
+                            : "text-[#0B0D12] group-hover:text-[#2563EB]"
                         }`}
                       >
                         {faq.q}
@@ -220,8 +220,8 @@ export default function HomeFaq() {
                     <span
                       className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 border transition-all ${
                         isOpen
-                          ? "bg-[#C69B3A] border-[#C69B3A] text-white"
-                          : "bg-[#F4F7FB] border-[#DCE6F2] text-[#143A6B] group-hover:border-[#C69B3A]/60"
+                          ? "bg-[#0B0D12] border-[#2563EB] text-white"
+                          : "bg-[#F5F6F8] border-black/[0.07] text-[#2563EB] group-hover:border-[#2563EB]/60"
                       }`}
                     >
                       {isOpen ? (
@@ -241,7 +241,7 @@ export default function HomeFaq() {
                         transition={{ duration: 0.22, ease: "easeOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="px-5 sm:px-6 pb-6 pl-[62px] sm:pl-[74px] text-xs sm:text-[14.5px] text-[#33475F] leading-relaxed border-t border-[#DCE6F2]/70 pt-4">
+                        <div className="px-5 sm:px-6 pb-6 pl-[62px] sm:pl-[74px] text-xs sm:text-[14.5px] text-[#525866] leading-relaxed border-t border-black/[0.07]/70 pt-4">
                           {faq.a}
                         </div>
                       </motion.div>

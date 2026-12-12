@@ -284,32 +284,42 @@ export default function AiReceptionistDemo() {
   };
 
   return (
-    <div className="rounded-md bg-white border border-[#C5D6EA] overflow-hidden shadow-editorial">
-      {/* Grounded Reception Desk Header */}
-      <div className="px-5 sm:px-6 py-4 border-b border-[#DCE6F2] bg-[#08182E] text-white flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded bg-[#143A6B] border border-[#FCFBF8]/15 flex items-center justify-center flex-shrink-0">
-            <PhoneCall className="w-4 h-4 text-white" />
+    <div className="rounded-3xl bg-white border border-black/[0.08] overflow-hidden shadow-[0_28px_70px_-24px_rgba(11,13,18,0.16)]">
+      {/* Flagship Studio Voice Console Header */}
+      <div className="px-5 sm:px-6 py-4 bg-gradient-to-r from-[#0B0D12] via-[#111827] to-[#0F172A] text-white flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3.5 min-w-0">
+          <div className="relative w-10 h-10 rounded-2xl bg-[#2563EB]/20 border border-[#60A5FA]/30 flex items-center justify-center flex-shrink-0">
+            <PhoneCall className="w-4 h-4 text-[#60A5FA]" />
+            <span
+              className={`absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#0B0D12] ${
+                isPlaying ? "bg-emerald-400 animate-ping" : "bg-emerald-400"
+              }`}
+            />
           </div>
           <div className="min-w-0">
-            <div className="text-sm font-semibold tracking-tight truncate">
-              UK Call Handling Desk
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-bold tracking-tight truncate">
+                UK Call Handling Desk
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-blue-200">
+                Studio UK Voice
+              </span>
             </div>
-            <div className="font-mono text-[11px] text-white/65 truncate mt-0.5">
-              {scenario.businessName} • {scenario.callerLabel}
+            <div className="font-mono text-[11px] text-white/60 truncate mt-0.5">
+              {scenario.businessName} &bull; {scenario.callerLabel}
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-2 flex-shrink-0">
-          <span className="hidden sm:inline-block font-mono text-[10px] font-medium uppercase tracking-[0.1em] px-2.5 py-1 rounded-sm border border-[#FCFBF8]/25 text-[#DCE7F0] whitespace-nowrap">
-            Simulated Demo • Studio UK Voice
+          <span className="hidden md:inline-block font-mono text-[10px] font-medium uppercase tracking-[0.1em] px-2.5 py-1 rounded-full bg-white/[0.07] border border-white/15 text-blue-100/85 whitespace-nowrap">
+            Simulated Demo
           </span>
           <button
             type="button"
             onClick={() => setIsMuted((prev) => !prev)}
             aria-label={isMuted ? "Unmute audio demo" : "Mute audio demo"}
-            className="p-2 rounded bg-white/10 hover:bg-white/20 text-white transition-colors flex-shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors flex-shrink-0 cursor-pointer"
             title={isMuted ? "Unmute voice audio" : "Mute voice audio"}
           >
             {isMuted ? (
@@ -321,84 +331,87 @@ export default function AiReceptionistDemo() {
         </div>
       </div>
 
-      {/* Scenario Tabs */}
-      <div className="grid grid-cols-3 border-b border-[#DCE6F2] bg-[#F4F7FB]">
-        {DEMO_SCENARIOS.map((item) => {
-          const isActive = item.id === activeId;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleSelectScenario(item.id)}
-              className={`py-3 px-2 text-xs transition-all border-r last:border-r-0 border-[#DCE6F2] cursor-pointer ${
-                isActive
-                  ? "bg-white text-[#0A1628] font-semibold border-b-2 border-b-[#1B3B53]"
-                  : "text-[#33475F] font-medium hover:text-[#0A1628]"
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
+      {/* Apple-Style Segmented Scenario Switcher */}
+      <div className="px-5 sm:px-6 pt-4 pb-3 bg-white">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#F5F6F8] border border-black/[0.05]">
+          {DEMO_SCENARIOS.map((item) => {
+            const isActive = item.id === activeId;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectScenario(item.id)}
+                className={`py-2.5 px-2 rounded-xl text-xs transition-all cursor-pointer ${
+                  isActive
+                    ? "bg-white text-[#0B0D12] font-bold shadow-[0_2px_10px_-3px_rgba(11,13,18,0.12)]"
+                    : "text-[#525866] font-medium hover:text-[#0B0D12]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Call Recording Playback Strip */}
-      <div className="px-5 sm:px-6 py-4 bg-[#F9F7F2] border-b border-[#DCE6F2] flex items-center justify-between gap-4">
+      {/* Interactive Acoustic Voice Player Bar */}
+      <div className="mx-5 sm:mx-6 mb-4 px-4 py-3.5 rounded-2xl bg-[#F5F7FB] border border-black/[0.06] flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleTogglePlay}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded text-xs font-semibold transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-2xs transition-all cursor-pointer flex-shrink-0 ${
             isPlaying
-              ? "bg-[#991B1B] hover:bg-[#7F1D1D] text-white"
-              : "bg-[#143A6B] hover:bg-[#08182E] text-white"
+              ? "bg-rose-600 hover:bg-rose-700 text-white"
+              : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
           }`}
         >
           {isPlaying ? (
             <>
               <Square className="w-3.5 h-3.5 fill-current" />
-              <span>Stop Recording</span>
+              <span>Stop Call</span>
             </>
           ) : (
             <>
               <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Play Call Recording</span>
+              <span>Play UK Call</span>
             </>
           )}
         </button>
 
-        {/* Grounded Acoustic Bars */}
+        {/* Responsive 22-Bar Acoustic Equalizer */}
         <div className="flex items-center gap-3 flex-1 justify-end">
-          <div className="flex items-center gap-1 h-7" aria-hidden="true">
-            {[8, 16, 12, 24, 18, 10, 26, 20, 14, 24, 20, 12, 22, 16, 10, 18, 12, 8].map(
+          <div className="flex items-center gap-[3px] h-8" aria-hidden="true">
+            {[8, 16, 12, 26, 18, 10, 28, 22, 14, 26, 20, 12, 24, 18, 10, 22, 14, 26, 16, 10, 14, 8].map(
               (h, i) => (
                 <span
                   key={i}
                   style={{
-                    height: isPlaying ? `${h}px` : `${Math.max(4, Math.round(h * 0.42))}px`,
-                    transitionDelay: `${(i % 6) * 45}ms`,
+                    height: isPlaying ? `${h}px` : `${Math.max(4, Math.round(h * 0.38))}px`,
+                    transitionDelay: `${(i % 6) * 40}ms`,
                   }}
-                  className={`w-[3px] rounded-sm transition-all duration-300 ${
+                  className={`w-[3px] rounded-full transition-all duration-300 ${
                     isPlaying
-                      ? "bg-[#143A6B] animate-pulse"
-                      : i < 7
-                      ? "bg-[#143A6B]/75"
-                      : "bg-[#143A6B]/30"
+                      ? i % 3 === 0
+                        ? "bg-[#2563EB] animate-pulse"
+                        : "bg-[#0B0D12] animate-pulse"
+                      : i < 9
+                      ? "bg-[#2563EB]/70"
+                      : "bg-black/15"
                   }`}
                 />
               )
             )}
           </div>
-          <span className="font-mono text-[11px] font-medium text-[#61758F] tabular-nums">
+          <span className="font-mono text-[11px] font-semibold text-[#525866] bg-white px-2.5 py-1 rounded-full border border-black/[0.06] tabular-nums">
             {isPlaying ? "Live" : scenario.duration}
           </span>
         </div>
       </div>
 
-      {/* Live Call Transcript */}
-      <div className="p-5 sm:p-6 space-y-3 max-h-[300px] overflow-y-auto bg-white">
+      {/* Modern Two-Sided Chat Bubble Live Call Transcript */}
+      <div className="px-5 sm:px-6 pb-5 space-y-2.5 max-h-[280px] overflow-y-auto bg-white">
         {scenario.lines.map((line, idx) => {
           const isCurrent = idx === activeLineIdx;
-          const isPast = activeLineIdx > idx || completed;
           const isAi = line.speaker === "ai";
 
           return (
@@ -407,76 +420,93 @@ export default function AiReceptionistDemo() {
               ref={(el) => {
                 lineRefs.current[idx] = el;
               }}
-              className={`p-3.5 rounded border text-[13px] leading-relaxed transition-all duration-200 ${
-                isCurrent
-                  ? isAi
-                    ? "bg-white border-[#143A6B] border-l-[3px] shadow-subtle"
-                    : "bg-[#EDF3FA] border-[#143A6B]/35"
-                  : isPast
-                  ? isAi
-                    ? "bg-white border-[#DCE6F2] border-l-[3px] border-l-[#1B3B53]"
-                    : "bg-[#F4F7FB] border-[#DCE6F2]"
-                  : isAi
-                  ? "bg-white border-[#DCE6F2] border-l-[3px] border-l-[#1B3B53]/60"
-                  : "bg-[#F4F7FB]/80 border-[#143A6B]/10"
-              }`}
+              className={`flex ${isAi ? "justify-end" : "justify-start"}`}
             >
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span
-                  className={`font-mono text-[10px] font-medium uppercase tracking-[0.1em] ${
-                    isAi ? "text-[#143A6B]" : "text-[#61758F]"
-                  }`}
-                >
-                  {isAi ? "CortexHive AI Receptionist" : "Caller"}
-                </span>
-                {isCurrent && (
-                  <span className="font-mono text-[10px] font-semibold text-[#143A6B] animate-pulse">
-                    Speaking...
+              <div
+                className={`max-w-[88%] p-3.5 text-[13px] leading-relaxed transition-all duration-200 ${
+                  isAi
+                    ? `rounded-2xl rounded-tr-sm ${
+                        isCurrent
+                          ? "bg-[#EFF6FF] border border-[#2563EB]/45 ring-2 ring-[#2563EB]/15 shadow-subtle"
+                          : "bg-[#F5F7FB] border border-black/[0.06]"
+                      }`
+                    : `rounded-2xl rounded-tl-sm ${
+                        isCurrent
+                          ? "bg-white border border-black/[0.16] shadow-subtle"
+                          : "bg-[#F5F6F8] border border-black/[0.05]"
+                      }`
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3 mb-1">
+                  <span
+                    className={`font-mono text-[9.5px] font-bold uppercase tracking-[0.1em] ${
+                      isAi ? "text-[#2563EB]" : "text-[#8A909E]"
+                    }`}
+                  >
+                    {isAi ? "CortexHive AI Receptionist" : "UK Caller"}
                   </span>
-                )}
+                  {isCurrent && (
+                    <span className="inline-flex items-center gap-1 font-mono text-[9.5px] font-semibold text-[#2563EB]">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
+                      Speaking
+                    </span>
+                  )}
+                </div>
+                <p className="text-[#0B0D12]">&ldquo;{line.text}&rdquo;</p>
               </div>
-              <p className="text-[#0A1628]">&ldquo;{line.text}&rdquo;</p>
             </div>
           );
         })}
       </div>
 
-      {/* Simulated Lead Summary Output (Forest Sage Accent) */}
-      <div className="px-5 sm:px-6 py-4 bg-[#EDF3FA] border-t border-[#143A6B]/20 space-y-3">
+      {/* Flagship Captured Lead Dispatch Footer */}
+      <div className="px-5 sm:px-6 py-4 bg-[#F5F7FB] border-t border-black/[0.06] space-y-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#143A6B]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#143A6B]" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span>Simulated Lead Summary Output</span>
           </span>
-          <span className="font-mono text-[10.5px] font-medium text-[#143A6B]">
+          <span className="font-mono text-[10.5px] font-semibold text-[#2563EB]">
             {completed ? "✓ Captured & Dispatched" : scenario.summary.action}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-          <div className="bg-white rounded px-3 py-2 border border-[#143A6B]/15">
-            <span className="font-mono text-[#61758F] uppercase block text-[9.5px]">Caller</span>
-            <strong className="text-[#0A1628] font-semibold">{scenario.summary.caller}</strong>
+          <div className="bg-white rounded-xl px-3.5 py-2.5 border border-black/[0.06] shadow-2xs">
+            <span className="font-mono text-[#8A909E] uppercase block text-[9px] font-semibold tracking-wider">
+              Caller
+            </span>
+            <strong className="text-[#0B0D12] font-bold mt-0.5 block">
+              {scenario.summary.caller}
+            </strong>
           </div>
-          <div className="bg-white rounded px-3 py-2 border border-[#143A6B]/15">
-            <span className="font-mono text-[#61758F] uppercase block text-[9.5px]">Location / Slot</span>
-            <strong className="text-[#0A1628] font-semibold">{scenario.summary.postcode}</strong>
+          <div className="bg-white rounded-xl px-3.5 py-2.5 border border-black/[0.06] shadow-2xs">
+            <span className="font-mono text-[#8A909E] uppercase block text-[9px] font-semibold tracking-wider">
+              Location / Slot
+            </span>
+            <strong className="text-[#0B0D12] font-bold mt-0.5 block">
+              {scenario.summary.postcode}
+            </strong>
           </div>
-          <div className="bg-white rounded px-3 py-2 border border-[#143A6B]/15">
-            <span className="font-mono text-[#61758F] uppercase block text-[9.5px]">Enquiry</span>
-            <strong className="text-[#0A1628] font-semibold">{scenario.summary.service}</strong>
+          <div className="bg-white rounded-xl px-3.5 py-2.5 border border-black/[0.06] shadow-2xs">
+            <span className="font-mono text-[#8A909E] uppercase block text-[9px] font-semibold tracking-wider">
+              Enquiry
+            </span>
+            <strong className="text-[#0B0D12] font-bold mt-0.5 block">
+              {scenario.summary.service}
+            </strong>
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#143A6B] font-medium">
-            <MessageSquare className="w-3.5 h-3.5 text-[#143A6B]" />
-            <span>Tailored to your business script &amp; routing</span>
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#525866] font-medium">
+            <MessageSquare className="w-3.5 h-3.5 text-[#2563EB]" />
+            <span>Tailored to your business script &amp; WhatsApp routing</span>
           </span>
           <button
             type="button"
             onClick={() => openConsultationModal("AI Receptionist")}
-            className="text-xs font-semibold text-[#0A1628] hover:text-[#143A6B] border-b border-[#143A6B] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+            className="text-xs font-bold text-[#0B0D12] hover:text-[#2563EB] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
           >
             <span>Book Demo</span>
             <ArrowRight className="w-3 h-3" />

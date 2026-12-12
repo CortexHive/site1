@@ -1,28 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import AppleParallaxStage, { ParallaxCallout } from "./apple-parallax-stage";
+import { Reveal3D } from "./motion-primitives";
+import { SoftwareSaas3DShowcase } from "./studio-3d-mockups";
 
-const DigitalExperiences3DVideo = dynamic(
-  () => import("./digital-experiences-3d-video"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="w-full h-full min-h-[340px] sm:min-h-[420px] bg-gradient-to-br from-[#07162B] via-[#0E2A4F] to-[#040D1B] flex flex-col items-center justify-center gap-3 text-blue-100/80">
-        <div className="w-9 h-9 rounded-full border-2 border-[#C69B3A]/40 border-t-[#C69B3A] animate-spin" />
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#F4E3B2]">
-          Loading 3D Digital Experiences...
-        </span>
-      </div>
-    ),
-  }
-);
+interface DisciplineItem {
+  code: string;
+  shortLabel: string;
+  eyebrow: string;
+  title: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  callouts: ParallaxCallout[];
+  specs: string[];
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+}
 
-const STAGE_DISCIPLINES = [
+const STAGE_DISCIPLINES: DisciplineItem[] = [
   {
     code: "01",
     shortLabel: "Digital Experiences",
@@ -30,10 +30,13 @@ const STAGE_DISCIPLINES = [
     title: "Websites & digital products crafted for clarity and genuine enquiries.",
     summary:
       "Fast, mobile-first business websites, landing pages, e-commerce storefronts, and redesigns designed with editorial restraint so local and commercial visitors turn into direct conversations.",
-    image: "/luxury/service-digital.webp",
+    image: "/awwwards/digital-3d.webp",
     imageAlt:
-      "Interactive 3D showcase representing CortexHive digital experiences",
-    use3DVideo: true,
+      "Photorealistic 3D brushed titanium desktop display and smartphone with frosted glass UI layers",
+    callouts: [
+      { label: "RESPONSIVE", value: "Desktop & Mobile First", position: "top-left" },
+      { label: "SPEED", value: "99/100 Core Web Vitals", position: "bottom-right" },
+    ],
     specs: [
       "Business Websites (From £99)",
       "Conversion Landing Pages",
@@ -50,10 +53,13 @@ const STAGE_DISCIPLINES = [
     title: "Practical AI systems that answer calls and cut out repetitive admin.",
     summary:
       "24/7 UK AI phone receptionists, custom business agents, document processing, and connected workflows that capture leads reliably without disrupting your team.",
-    image: "/luxury/service-ai.webp",
+    image: "/awwwards/ai-3d.webp",
     imageAlt:
-      "3D visual representing CortexHive voice AI and business automation workflows",
-    use3DVideo: false,
+      "Photorealistic 3D frosted crystal glass and brushed silver acoustic wave sculpture",
+    callouts: [
+      { label: "VOICE AI", value: "Polite British Answering", position: "top-left" },
+      { label: "AUTOMATION", value: "WhatsApp & CRM Sync", position: "bottom-right" },
+    ],
     specs: [
       "24/7 UK AI Phone Receptionist",
       "Custom Business AI Agents",
@@ -70,10 +76,13 @@ const STAGE_DISCIPLINES = [
     title: "Scalable custom software & SaaS products engineered to last.",
     summary:
       "Multi-tenant SaaS platforms, client dashboards, white-label software, and full-stack integrations architected cleanly from MVP to enterprise scale.",
-    image: "/luxury/service-software.webp",
+    image: "/awwwards/software-3d.webp",
     imageAlt:
-      "3D visual representing CortexHive custom software and SaaS engineering",
-    use3DVideo: false,
+      "Photorealistic 3D isometric stacked frosted glass and anodised aluminium architectural slabs",
+    callouts: [
+      { label: "STACK", value: "Next.js, APIs & Cloud DB", position: "top-left" },
+      { label: "OWNERSHIP", value: "100% Client-Owned", position: "bottom-right" },
+    ],
     specs: [
       "Custom SaaS & Startup MVPs",
       "Dashboards & Client Portals",
@@ -92,26 +101,26 @@ export default function ServiceDivisions() {
   return (
     <section
       id="services"
-      className="py-20 sm:py-28 bg-white border-b border-[#DCE6F2]"
+      className="py-14 sm:py-20 bg-white border-b border-black/[0.06]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        {/* Top Header + Emerald Discipline Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#DCE6F2]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        {/* Top Header + Minimal Apple Segmented Control */}
+        <Reveal3D className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-black/[0.06]">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#143A6B]">
-              <span className="w-6 h-[2px] bg-[#C69B3A]" />
+            <div className="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
+              <span className="w-5 h-[1.5px] bg-[#2563EB]" />
               <span>Core Engineering Disciplines</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#0A1628] tracking-[-0.03em] leading-[1.08]">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#0B0D12] tracking-[-0.035em] leading-[1.06]">
               Three disciplines, engineered to{" "}
-              <span className="text-[#143A6B]">work together.</span>
+              <span className="text-[#2563EB]">work together.</span>
             </h2>
           </div>
 
           <div
             role="tablist"
             aria-label="CortexHive Engineering Disciplines"
-            className="inline-flex flex-wrap sm:flex-nowrap border border-[#DCE6F2] rounded-xl bg-[#F4F7FB] p-1.5"
+            className="inline-flex flex-wrap sm:flex-nowrap rounded-full bg-[#F5F6F8] border border-black/[0.06] p-1"
           >
             {STAGE_DISCIPLINES.map((item, idx) => {
               const isActive = idx === activeIdx;
@@ -122,119 +131,105 @@ export default function ServiceDivisions() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIdx(idx)}
-                  className={`px-4 py-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                     isActive
-                      ? "bg-[#143A6B] text-white shadow-2xs"
-                      : "text-[#33475F] hover:text-[#0A1628]"
+                      ? "bg-[#0B0D12] text-white shadow-2xs"
+                      : "text-[#525866] hover:text-[#0B0D12]"
                   }`}
                 >
-                  <span
-                    className={`font-mono mr-1.5 ${
-                      isActive ? "text-[#F4E3B2]" : "text-[#C69B3A]"
-                    }`}
-                  >
-                    {item.code}
-                  </span>
+                  <span className="font-mono mr-1.5 opacity-60">{item.code}</span>
                   {item.shortLabel}
                 </button>
               );
             })}
           </div>
-        </div>
+        </Reveal3D>
 
-        {/* Cinematic Discipline Showcase Frame */}
-        <div className="rounded-2xl border border-[#DCE6F2] bg-white overflow-hidden shadow-editorial">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.code}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: "easeOut" }}
-              className="grid grid-cols-1 lg:grid-cols-12 items-stretch"
-            >
-              {/* Left 7 Columns: Real-Time 3D Stage for Digital Experiences, Visual for AI/Software */}
-              <div className="lg:col-span-7 relative min-h-[340px] sm:min-h-[440px] lg:min-h-[480px] bg-[#07162B] border-b lg:border-b-0 lg:border-r border-[#DCE6F2] overflow-hidden p-3 sm:p-4 flex">
-                {current.use3DVideo ? (
-                  <DigitalExperiences3DVideo />
-                ) : (
-                  <div className="relative w-full h-full min-h-[320px] sm:min-h-[410px] rounded-xl overflow-hidden bg-white">
-                    <Image
-                      src={current.image}
-                      alt={current.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute top-4 left-4 bg-white/95 border border-[#DCE6F2] rounded-full px-3.5 py-1.5 inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold text-[#0A1628] shadow-2xs">
-                      <span className="text-[#C69B3A]">{current.code}</span>
-                      <span className="text-[#0A1628]/25">/</span>
-                      <span>{current.shortLabel}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
+        {/* Framed Architectural Bento Showcase */}
+        <div className="rounded-3xl bg-[#F6F8FC] border border-black/[0.07] p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left 7 Columns: Content-Matched 3D Render / Interactive SaaS Showcase */}
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-black/[0.06] overflow-hidden shadow-subtle">
+            {activeIdx === 2 ? (
+              <SoftwareSaas3DShowcase />
+            ) : (
+              <AppleParallaxStage
+                src={current.image}
+                alt={current.imageAlt}
+                mediaKey={current.code}
+                aspectClass="aspect-[4/3]"
+                callouts={current.callouts}
+              />
+            )}
+          </div>
 
-              {/* Right 5 Columns: Crisp Spec Panel */}
-              <div className="lg:col-span-5 p-7 sm:p-10 lg:p-11 flex flex-col justify-between bg-white space-y-8">
-                <div className="space-y-4">
-                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#C69B3A] block">
+          {/* Right 5 Columns: Crisp Animated Spec Panel */}
+          <div className="lg:col-span-5">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.code}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-7"
+              >
+                <div className="space-y-3.5">
+                  <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#2563EB] block">
                     {current.eyebrow}
                   </span>
 
-                  <h3 className="text-2xl sm:text-[28px] font-extrabold text-[#0A1628] tracking-[-0.025em] leading-[1.16]">
+                  <h3 className="text-2xl sm:text-[32px] font-extrabold text-[#0B0D12] tracking-[-0.03em] leading-[1.12]">
                     {current.title}
                   </h3>
 
-                  <p className="text-sm text-[#33475F] leading-relaxed">
+                  <p className="text-sm sm:text-[15.5px] text-[#525866] leading-relaxed">
                     {current.summary}
                   </p>
-
-                  {/* Hairline Spec Index */}
-                  <div className="pt-2 border-t border-[#DCE6F2] divide-y divide-[#DCE6F2]">
-                    {current.specs.map((spec, sIdx) => (
-                      <div
-                        key={spec}
-                        className="py-2.5 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#0A1628]"
-                      >
-                        <span>{spec}</span>
-                        <span className="font-mono text-[10.5px] text-[#C69B3A]">
-                          0{sIdx + 1}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="pt-3 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3">
+                <div className="border-t border-black/[0.08] divide-y divide-black/[0.08]">
+                  {current.specs.map((spec, sIdx) => (
+                    <div
+                      key={spec}
+                      className="py-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#0B0D12]"
+                    >
+                      <span>{spec}</span>
+                      <span className="font-mono text-[11px] text-[#8A909E]">
+                        0{sIdx + 1}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   <Link
                     href={current.primaryCta.href}
-                    className="px-5 py-3 rounded-full bg-[#143A6B] hover:bg-[#1D4ED8] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    className="px-6 py-3.5 rounded-full bg-[#0B0D12] hover:bg-[#1D4ED8] text-white text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <span>{current.primaryCta.label}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href={current.secondaryCta.href}
-                    className="px-5 py-3 rounded-full bg-[#F4F7FB] hover:bg-[#EDF3FA] border border-[#DCE6F2] text-[#0A1628] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="px-6 py-3.5 rounded-full bg-[#F5F6F8] hover:bg-[#ECEEF2] border border-black/[0.06] text-[#0B0D12] text-xs sm:text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <span>{current.secondaryCta.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#143A6B]" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#2563EB]" />
                   </Link>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
         {/* Directory Link */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
-          <p className="text-xs sm:text-sm text-[#33475F]">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-black/[0.06]">
+          <p className="text-xs sm:text-sm text-[#525866]">
             Explore dedicated pages for Website Design, AI Receptionists, AI Agents, SaaS, and White-Label Engineering.
           </p>
           <Link
             href="/services"
-            className="text-xs sm:text-sm font-bold text-[#143A6B] hover:text-[#C69B3A] inline-flex items-center gap-1.5 transition-colors flex-shrink-0"
+            className="text-xs sm:text-sm font-bold text-[#0B0D12] hover:text-[#2563EB] inline-flex items-center gap-1.5 transition-colors flex-shrink-0"
           >
             <span>Full Services Directory</span>
             <ArrowRight className="w-3.5 h-3.5" />
