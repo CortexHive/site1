@@ -144,7 +144,7 @@ const MARQUEE_ITEMS = [
   "UK Business Websites From £99",
   "24/7 British AI Voice Receptionists",
   "Custom SaaS & Client Portals",
-  "99/100 Core Web Vitals Speed",
+  "Fast, Mobile-First UK Websites",
   "Direct WhatsApp Lead Routing",
   "100% Client-Owned Source Code",
   "Fixed Written UK Specifications",

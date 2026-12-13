@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/lib/config";
 
 export default function FloatingWhatsApp() {
   return (
-    <aside aria-label="WhatsApp quick contact" className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-50 group">
+    <aside aria-label="WhatsApp quick contact" className="fixed bottom-6 left-6 z-50 group hidden sm:block">
       <a
         href={SITE_CONFIG.getWhatsAppLink()}
         target="_blank"

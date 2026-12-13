@@ -132,7 +132,7 @@ export default function Header() {
     {
       name: "Our Products & Portfolio",
       href: "/our-products",
-      desc: "Explore MarkScheme, AuraPDF, Rydigo, Skyview and EV Trade Show",
+      desc: "Explore MarkScheme, AuraPDF, Rydigo and Skyview",
       tag: "Live Proof",
       icon: Globe,
     },

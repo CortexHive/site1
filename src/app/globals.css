@@ -146,3 +146,26 @@
     box-shadow: 0 26px 60px -26px rgba(11, 13, 18, 0.16), 0 2px 8px rgba(11, 13, 18, 0.04);
   }
 }
+
+/* Redesign preview: vivid light-theme energy utilities */
+@layer utilities {
+  .gradient-text-animated {
+    background-size: 200% auto;
+    animation: gradient-pan 6s linear infinite;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(37, 99, 235, 0.14);
+  }
+  .glow-blue {
+    box-shadow: 0 24px 56px -24px rgba(37, 99, 235, 0.5);
+  }
+}
+@keyframes gradient-pan {
+  to { background-position: 200% center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text-animated { animation: none; }
+}

@@ -11,16 +11,16 @@ import FinalCta from "@/components/final-cta";
 import LeadForm from "@/components/lead-form";
 
 export const metadata: Metadata = {
-  title: "CortexHive — Websites, AI & Software UK",
+  title: "CortexHive — AI Receptionists & Websites for UK Trades",
   description:
-    "UK websites from £99, 24/7 AI receptionists & custom software. Book a free consultation.",
+    "Never miss a job because you missed a call. 24/7 British AI receptionists, websites from £99 & custom software for UK trades.",
   alternates: {
     canonical: "https://cortexhive.co.uk",
   },
   openGraph: {
-    title: "CortexHive — Websites, AI & Software UK",
+    title: "CortexHive — AI Receptionists & Websites for UK Trades",
     description:
-      "UK websites from £99, 24/7 AI receptionists & custom software. Book a free consultation.",
+      "Never miss a job because you missed a call. 24/7 British AI receptionists, websites from £99 & custom software for UK trades.",
     url: "https://cortexhive.co.uk",
     siteName: "CortexHive",
     locale: "en_GB",
@@ -43,8 +43,8 @@ export default function Home() {
       {/* Sections 5 & 6: AI Automation + Custom Software & SaaS Development */}
       <ServiceDivisions />
 
-      {/* Section 7: Our Products & Portfolio (MarkScheme, AuraPDF, Rydigo, Skyview, EV Trade Show) */}
-      <Portfolio />
+      {/* Section 7: Our Products & Portfolio (MarkScheme, AuraPDF, Rydigo, Skyview) */}
+      <Portfolio homepage />
 
       {/* Section 8: Why Choose CortexHive */}
       <About />

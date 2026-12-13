@@ -41,7 +41,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="font-medium text-xs text-[#FCFBF8]">
-              Technology That Moves Your Business Forward.
+              Never miss a job because you missed a call.
             </p>
             <p className="text-xs text-[#FCFBF8]/65 leading-relaxed">
               We design professional websites, build intelligent AI automation and develop custom software for businesses across the United Kingdom.

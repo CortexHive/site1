@@ -268,14 +268,17 @@ export const REAL_PROJECTS: PortfolioProject[] = [
   },
 ];
 
-export default function Portfolio() {
+export default function Portfolio({ homepage = false }: { homepage?: boolean }) {
   const [selectedCategory, setSelectedCategory] = useState("All Work");
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(null);
 
+  const visibleProjects = homepage
+    ? REAL_PROJECTS.filter((p) => p.id !== "evtradeshow" && p.id !== "themusashiway")
+    : REAL_PROJECTS;
   const filteredProjects =
     selectedCategory === "All Work"
-      ? REAL_PROJECTS
-      : REAL_PROJECTS.filter((p) => p.categories.includes(selectedCategory));
+      ? visibleProjects
+      : visibleProjects.filter((p) => p.categories.includes(selectedCategory));
 
   return (
     <section id="portfolio" className="py-14 sm:py-16 bg-white border-b border-black/[0.07] relative">

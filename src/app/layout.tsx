@@ -6,6 +6,7 @@ import Footer from "@/components/footer";
 import ChatbotWidget from "@/components/chatbot-widget";
 import ScrollToTop from "@/components/scroll-to-top";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
+import StickyMobileCta from "@/components/sticky-mobile-cta";
 import ConsultationModal from "@/components/consultation-modal";
 import { ScrollProgressBar } from "@/components/motion-primitives";
 
@@ -210,7 +211,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#525866] antialiased min-h-screen flex flex-col justify-between selection:bg-[#0B0D12] selection:text-white overflow-x-hidden`}
+        className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#525866] antialiased min-h-screen flex flex-col justify-between selection:bg-[#0B0D12] selection:text-white overflow-x-hidden pb-[76px] sm:pb-0`}
       >
         <ScrollProgressBar />
         <Header />
@@ -219,6 +220,7 @@ export default function RootLayout({
         <ConsultationModal />
         <ChatbotWidget />
         <FloatingWhatsApp />
+        <StickyMobileCta />
         <ScrollToTop />
       </body>
     </html>

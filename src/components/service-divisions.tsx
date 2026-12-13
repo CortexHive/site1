@@ -35,7 +35,7 @@ const STAGE_DISCIPLINES: DisciplineItem[] = [
       "Photorealistic 3D brushed titanium desktop display and smartphone with frosted glass UI layers",
     callouts: [
       { label: "RESPONSIVE", value: "Desktop & Mobile First", position: "top-left" },
-      { label: "SPEED", value: "99/100 Core Web Vitals", position: "bottom-right" },
+      { label: "SPEED", value: "Fast Mobile-First Builds", position: "bottom-right" },
     ],
     specs: [
       "Business Websites (From £99)",

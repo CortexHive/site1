@@ -3,7 +3,7 @@
 
 export const SITE_CONFIG = {
   name: "CortexHive",
-  tagline: "Technology That Moves Your Business Forward.",
+  tagline: "Never Miss a Job Because You Missed a Call.",
   description:
     "From professional websites to intelligent AI automation and custom software, CortexHive helps UK businesses simplify operations, attract customers and turn ideas into working digital products.",
   url: "https://cortexhive.co.uk",
