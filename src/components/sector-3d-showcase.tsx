@@ -100,7 +100,7 @@ export default function Sector3dShowcase({
     <div className="space-y-6">
       {/* Sector Switcher Pills */}
       {showSectorSwitcher && (
-        <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E2E8F0]">
+        <div className="flex flex-wrap items-center gap-2 pb-4">
           {SECTOR_DEMOS.map((item) => {
             const isSelected = item.slug === sector.slug;
             return (
@@ -111,10 +111,10 @@ export default function Sector3dShowcase({
                   setActiveSlug(item.slug);
                   setActiveFeature("website");
                 }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-2.5 rounded-full text-[13px] font-bold transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#14243A] text-white shadow-2xs"
-                    : "bg-[#F8FAFD] text-[#475569] hover:text-[#14243A] border border-[#E2E8F0]"
+                    ? "bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-md shadow-blue-500/30"
+                    : "bg-white text-[#475569] hover:text-blue-700 border border-slate-200"
                 }`}
               >
                 {item.sectorName}
@@ -126,7 +126,7 @@ export default function Sector3dShowcase({
 
       {/* Main Grid: 7-col 3D Interactive Device + 5-col All Services Explorer */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* LEFT: 3D Sample Webpage Stage */}
+        {/* LEFT: Sample Webpage Stage */}
         <div className="lg:col-span-7 space-y-3">
           {/* Controls Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFD] border border-[#E2E8F0] rounded-xl px-3.5 py-2.5">
@@ -163,10 +163,10 @@ export default function Sector3dShowcase({
                     ? "bg-blue-50 text-blue-700 border border-blue-200"
                     : "text-[#64748B] hover:text-[#14243A]"
                 }`}
-                title="Toggle 3D perspective tilt"
+                title="Tilt the preview"
               >
                 <Box className="w-3.5 h-3.5" />
-                <span>3D {enable3d ? "On" : "Flat"}</span>
+                <span>{enable3d ? "Tilt on" : "Flat"}</span>
               </button>
             </div>
 
@@ -207,7 +207,7 @@ export default function Sector3dShowcase({
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ perspective: "1200px" }}
-            className="bg-gradient-to-br from-[#F1F5F9] via-[#F8FAFD] to-blue-50/60 border border-[#E2E8F0] rounded-2xl p-4 sm:p-7 flex items-center justify-center overflow-hidden min-h-[470px]"
+            className="bg-gradient-to-br from-sky-100 via-blue-50 to-cyan-50 border border-cyan-200 rounded-3xl p-3 sm:p-7 flex items-center justify-center overflow-hidden"
           >
             <div
               style={{
@@ -219,7 +219,7 @@ export default function Sector3dShowcase({
               }}
               className={`bg-white border border-slate-200 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.2)] overflow-hidden transition-all duration-300 ${
                 device === "mobile"
-                  ? "w-[310px] rounded-[28px] border-[6px] border-[#14243A]"
+                  ? "w-[min(320px,100%)] rounded-[28px] border-[6px] border-[#14243A]"
                   : "w-full rounded-2xl"
               }`}
             >
@@ -235,7 +235,7 @@ export default function Sector3dShowcase({
                     https://{sector.sampleDomain}
                   </div>
                   <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-blue-700">
-                    3D Sample
+                    Sample
                   </span>
                 </div>
               ) : (
@@ -256,17 +256,17 @@ export default function Sector3dShowcase({
                   )}`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 truncate">
-                      <Search className="w-3 h-3 text-blue-600 flex-shrink-0" />
-                      <span className="truncate">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                      <Search className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
+                      <span>
                         Google: &ldquo;{sector.seoPreviewQuery}&rdquo;
                       </span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 whitespace-nowrap">
-                      SEO Ready
+                      Found on Google
                     </span>
                   </div>
-                  <div className="text-[11px] font-bold text-blue-700 mt-1 truncate">
+                  <div className="text-xs font-bold text-blue-700 mt-1 leading-snug">
                     {sector.seoPreviewTitle}
                   </div>
                 </div>
@@ -287,12 +287,12 @@ export default function Sector3dShowcase({
                         {sector.sampleBrand.slice(0, 1)}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-[11px] font-extrabold text-[#14243A] leading-tight truncate">
+                        <div className="text-xs font-extrabold text-[#14243A] leading-tight">
                           {sector.sampleBrand}
                         </div>
-                        <div className="text-[9px] text-slate-500 flex items-center gap-1 truncate">
-                          <MapPin className="w-2.5 h-2.5 text-blue-600 flex-shrink-0" />
-                          <span className="truncate">{sector.sampleLocation}</span>
+                        <div className="text-[10px] text-slate-500 flex items-center gap-1">
+                          <MapPin className="w-3 h-3 text-blue-600 flex-shrink-0" />
+                          <span>{sector.sampleLocation}</span>
                         </div>
                       </div>
                     </div>
@@ -341,7 +341,7 @@ export default function Sector3dShowcase({
                         >
                           {sector.heroTitle}
                         </h4>
-                        <p className="text-[10px] sm:text-[11px] text-slate-200 leading-snug line-clamp-2">
+                        <p className="text-[11px] sm:text-xs text-slate-100 leading-snug">
                           {sector.heroSubtitle}
                         </p>
                       </div>
@@ -398,7 +398,7 @@ export default function Sector3dShowcase({
                     <div className="flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                       <span className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                        24/7 AI Receptionist Connected
+                        AI receptionist answering — day & night
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-200 mt-0.5 leading-snug">
@@ -423,12 +423,12 @@ export default function Sector3dShowcase({
                         {sector.whatsappGreeting}
                       </div>
                       <div className="text-[10px] text-emerald-800">
-                        Pre-filled customer enquiry sent directly to your phone
+                        Customers send photos and details straight to your phone
                       </div>
                     </div>
                   </div>
                   <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-[#25D366] text-white whitespace-nowrap">
-                    WhatsApp CTA
+                    Message on WhatsApp
                   </span>
                 </div>
 
@@ -441,7 +441,7 @@ export default function Sector3dShowcase({
                 >
                   <Zap className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
                   <span className="text-[10px] font-medium text-[#14243A]">
-                    <strong>Automation:</strong> {sector.automationPreview}
+                    <strong>Follow-ups handled:</strong> {sector.automationPreview}
                   </span>
                 </div>
               </div>
@@ -449,7 +449,7 @@ export default function Sector3dShowcase({
           </div>
 
           <p className="text-[11px] text-[#64748B] text-center">
-            Move your cursor over the 3D preview or click any service on the right to inspect how CortexHive builds it for{" "}
+            Tap any part of the sample — or pick from the list — to see what each bit does for{" "}
             <strong className="text-[#14243A]">{sector.sectorName}</strong>.
           </p>
         </div>
@@ -458,10 +458,10 @@ export default function Sector3dShowcase({
         <div className="lg:col-span-5 space-y-4">
           <div className="space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
-              All Services Provided for {sector.sectorName}
+              What we set up for {sector.sectorName}
             </span>
             <h3 className="text-xl sm:text-2xl font-extrabold text-[#14243A] tracking-tight">
-              Click a Service to Highlight It on the 3D Demo.
+              Tap one to see it on the sample.
             </h3>
           </div>
 
@@ -522,9 +522,9 @@ export default function Sector3dShowcase({
                 if (onCloseModal) onCloseModal();
                 openConsultationModal(sector.defaultConsultationService);
               }}
-              className="w-full px-6 py-3.5 rounded-xl bg-[#14243A] hover:bg-blue-600 text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs cursor-pointer"
+              className="w-full px-6 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-500/30 cursor-pointer"
             >
-              <span>Get a Setup Like This (Free Consultation)</span>
+              <span>I want a setup like this — free chat</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -533,7 +533,7 @@ export default function Sector3dShowcase({
               onClick={onCloseModal}
               className="w-full px-6 py-3 rounded-xl bg-white hover:bg-[#F8FAFD] border border-slate-300 text-[#14243A] font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors"
             >
-              <span>View Website Packages (£99 / £349 / £699)</span>
+              <span>See website prices — from £99</span>
             </Link>
           </div>
         </div>

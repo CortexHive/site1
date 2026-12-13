@@ -24,7 +24,7 @@ export function generateMetadata({
   const url = `https://cortexhive.co.uk/solutions/${solution.slug}`;
 
   return {
-    title: `${solution.title} — 3D Architecture & Workflow Explainer | CortexHive UK`,
+    title: `${solution.title} — How It Works | CortexHive UK`,
     description: solution.summary,
     alternates: {
       canonical: url,
@@ -86,12 +86,12 @@ export default function SolutionExplainerPage({
             </Link>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider">
               <Cpu className="w-3.5 h-3.5" />
-              <span>3D Architecture Explainer</span>
+              <span>How it works</span>
             </span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
-            {solution.title}: Interactive 3D Workflow Blueprint.
+            {solution.title} — in plain English.
           </h1>
 
           <p className="text-sm sm:text-lg text-[#475569] leading-relaxed">

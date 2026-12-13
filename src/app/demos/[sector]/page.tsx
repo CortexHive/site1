@@ -21,7 +21,7 @@ export function generateMetadata({
   const url = `https://cortexhive.co.uk/demos/${demo.slug}`;
 
   return {
-    title: `${demo.sectorName} — Interactive 3D Sample Website & AI Demo | CortexHive`,
+    title: `${demo.sectorName} — Sample Website & AI Receptionist | CortexHive`,
     description: `Explore an interactive 3D sample website for UK ${demo.sectorName.toLowerCase()} showing CortexHive mobile-first design, 24/7 AI call answering, WhatsApp quote capture and local Google SEO.`,
     alternates: {
       canonical: url,
@@ -83,15 +83,15 @@ export default function SectorDemoPage({
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider ml-3">
             <Box className="w-3.5 h-3.5" />
-            <span>Interactive 3D Sector Demo</span>
+            <span>Sample setup</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
-            {demo.sectorName}: Live 3D Sample Website &amp; AI Setup.
+            {demo.sectorName}: a sample website that wins jobs.
           </h1>
 
           <p className="text-sm sm:text-lg text-[#475569] leading-relaxed">
-            Inspect how CortexHive combines a mobile-first website, 24/7 AI receptionist, instant WhatsApp quote capture, and local UK Google SEO for{" "}
+            See how our team combines a fast mobile website, an AI receptionist that answers day and night, WhatsApp quotes, and local Google visibility for{" "}
             <strong className="text-[#14243A]">{demo.sectorName.toLowerCase()}</strong>.
           </p>
         </div>
