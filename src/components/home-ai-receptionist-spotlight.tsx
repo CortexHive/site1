@@ -104,7 +104,7 @@ export default function HomeAiReceptionistSpotlight() {
             <p className="text-xl font-extrabold tracking-tight text-[#0B0D12] sm:text-2xl">
               Setup from{" "}
               <span className="gradient-text-animated bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#2563EB] bg-clip-text text-transparent">
-                [SETUP PRICE]
+                £499
               </span>
             </p>
             <p className="-mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B]">
