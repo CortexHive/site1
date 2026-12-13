@@ -472,7 +472,7 @@ export default function ConsultationBookingCard({
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g. 07950 501323"
+                placeholder="e.g. 07123 456789"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
               />
             </div>

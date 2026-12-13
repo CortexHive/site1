@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone, Play } from "lucide-react";
+import { MessageSquare, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 
 /**
@@ -20,11 +20,11 @@ export default function StickyMobileCta() {
           Call us
         </a>
         <a
-          href="/#demo"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-4 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(37,99,235,0.7)]"
+          href={SITE_CONFIG.getWhatsAppLink("consultation")} target="_blank" rel="noopener noreferrer"
+          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-10px_rgba(37,99,235,0.7)]"
         >
-          <Play className="h-4 w-4 fill-current" />
-          Hear the demo
+          <MessageSquare className="h-4 w-4" />
+          WhatsApp us
         </a>
       </div>
     </div>

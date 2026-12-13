@@ -6,12 +6,9 @@ import {
   CheckCircle,
   AlertCircle,
   Mail,
-  Phone,
-  MessageSquare,
   Calendar,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import { SITE_CONFIG } from "@/lib/config";
 import ConsultationBookingCard from "./consultation-booking-card";
 import EnquirySendOptions, {
   EnquiryFallbackButtons,
@@ -242,50 +239,6 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
           </p>
         </div>
 
-        {/* Direct Contact Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto mb-8">
-          <a
-            href={SITE_CONFIG.getWhatsAppLink("consultation")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.15] transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
-              <MessageSquare className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0B0D12]">WhatsApp Us</div>
-              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.phoneDisplay}</div>
-            </div>
-          </a>
-
-          <a
-            href={`tel:${SITE_CONFIG.phone}`}
-            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.15] transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
-              <Phone className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0B0D12]">Call Us</div>
-              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.phoneDisplay}</div>
-            </div>
-          </a>
-
-          <a
-            href={`mailto:${SITE_CONFIG.email}?subject=Project%20Enquiry%20-%20CortexHive`}
-            className="p-4 rounded-md bg-white hover:bg-[#F5F6F8]/70 border border-black/[0.07] hover:border-black/[0.14] transition-all flex items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-md bg-[#0B0D12] text-white flex items-center justify-center flex-shrink-0">
-              <Mail className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-semibold text-[#0B0D12]">Email Us</div>
-              <div className="font-mono text-[11px] text-[#8A909E] truncate">{SITE_CONFIG.email}</div>
-            </div>
-          </a>
-        </div>
-
         {/* Form Card */}
         <div className="bg-white rounded-md p-5 sm:p-8 md:p-10 border border-black/[0.07] shadow-subtle max-w-3xl mx-auto">
           {/* Tab Selector */}
@@ -435,7 +388,7 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder="e.g. 07950 501323"
+                    placeholder="e.g. 07123 456789"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
                   />
                 </div>
@@ -453,26 +406,6 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
                   >
                     {SERVICE_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
-                        {opt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* 6. Budget Range (Optional) */}
-                <div className="space-y-1.5">
-                  <label htmlFor="lead-budget" className="text-xs font-bold text-[#14243A] block">
-                    Budget Range <span className="text-[#64748B] font-normal">(Optional)</span>
-                  </label>
-                  <select
-                    id="lead-budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleChange}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
-                  >
-                    {BUDGET_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>

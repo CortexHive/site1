@@ -40,7 +40,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     id: "trades",
     label: "Plumbing & Heating",
     businessName: "Example Heating & Plumbing",
-    callerLabel: "Incoming UK Mobile • 07xxx xxx412",
+    callerLabel: "Incoming call",
     duration: "0:42",
     lines: [
       {
@@ -81,7 +81,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     id: "cleaning",
     label: "Window & Cleaning",
     businessName: "Example Exterior Cleaning",
-    callerLabel: "Incoming UK Landline • 0113 xxx 890",
+    callerLabel: "Incoming call",
     duration: "0:38",
     lines: [
       {
@@ -122,7 +122,7 @@ const DEMO_SCENARIOS: DemoScenario[] = [
     id: "appointments",
     label: "Clinic & Salon",
     businessName: "Example Dental & Aesthetics",
-    callerLabel: "Incoming UK Mobile • 07xxx xxx904",
+    callerLabel: "Incoming call",
     duration: "0:34",
     lines: [
       {
@@ -305,7 +305,7 @@ export default function AiReceptionistDemo() {
                 Studio UK Voice
               </span>
             </div>
-            <div className="font-mono text-[11px] text-white/60 truncate mt-0.5">
+            <div className="font-mono text-[11px] leading-snug text-white/60 mt-0.5">
               {scenario.businessName} &bull; {scenario.callerLabel}
             </div>
           </div>

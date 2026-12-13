@@ -161,7 +161,7 @@ export default function ChatbotWidget() {
   };
 
   return (
-    <div className="fixed bottom-[88px] right-4 sm:bottom-5 sm:right-5 z-50">
+    <div className="fixed bottom-[96px] right-4 sm:bottom-5 sm:right-5 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div

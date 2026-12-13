@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   PhoneCall,
-  Play,
   Sparkles,
 } from "lucide-react";
 import { openConsultationModal } from "./consultation-modal";
@@ -79,19 +78,12 @@ export default function Hero() {
               </p>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a
-                  href="#demo"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-7 py-4 text-sm font-bold text-white shadow-[0_16px_36px_-12px_rgba(37,99,235,0.65)] transition-transform hover:scale-[1.03] active:scale-95"
-                >
-                  <Play className="h-4 w-4 fill-current" />
-                  Hear it answer a call
-                </a>
                 <button
                   type="button"
                   onClick={() => openConsultationModal("AI Receptionist")}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-blue-200 bg-white/90 px-7 py-4 text-sm font-bold text-[#0B0D12] shadow-sm backdrop-blur transition-all hover:border-[#2563EB]/50 hover:text-[#2563EB]"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] px-7 py-4 text-sm font-bold text-white shadow-[0_16px_36px_-12px_rgba(37,99,235,0.65)] transition-transform hover:scale-[1.03] active:scale-95"
                 >
-                  <PhoneCall className="h-4 w-4 text-[#2563EB]" />
+                  <PhoneCall className="h-4 w-4" />
                   Get my AI receptionist
                 </button>
               </div>
