@@ -7,7 +7,6 @@ import {
   Clock,
   CheckCircle,
   AlertCircle,
-  Loader2,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -17,6 +16,11 @@ import {
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/lib/config";
+import EnquirySendOptions, {
+  buildEmailEnquiryUrl,
+  buildWhatsAppEnquiryUrl,
+  type EnquirySendMethod,
+} from "./enquiry-send-options";
 
 const CONSULTATION_SERVICES = [
   "Website Design",
@@ -99,6 +103,8 @@ export default function ConsultationBookingCard({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [draftedMessage, setDraftedMessage] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [emailUrl, setEmailUrl] = useState("");
+  const [sendMethod, setSendMethod] = useState<EnquirySendMethod>("whatsapp");
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -154,9 +160,7 @@ export default function ConsultationBookingCard({
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const handleSend = async (method: EnquirySendMethod) => {
     if (!name.trim()) {
       setError("Please enter your name.");
       return;
@@ -179,11 +183,11 @@ export default function ConsultationBookingCard({
     }
 
     setError(null);
-    setIsSubmitting(true);
+    setSendMethod(method);
 
     const formattedDate = formatDateString(selectedDate);
 
-    // Build the WhatsApp message draft
+    // Build the message draft with the filled details
     const lines = [
       "Hello CortexHive! I'd like to book a free consultation:",
       "",
@@ -200,13 +204,27 @@ export default function ConsultationBookingCard({
     }
 
     const messageText = lines.join("\n");
-    const targetWhatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(messageText)}`;
+    const targetWhatsappUrl = buildWhatsAppEnquiryUrl(messageText);
+    const targetEmailUrl = buildEmailEnquiryUrl(
+      `Free Consultation Booking: ${service} - CortexHive`,
+      messageText
+    );
 
+    // Open WhatsApp / email first, synchronously, so popup blockers
+    // don't stop it; a copy is saved quietly straight after.
+    if (method === "whatsapp") {
+      window.open(targetWhatsappUrl, "_blank");
+    } else if (method === "email") {
+      window.location.href = targetEmailUrl;
+    }
+
+    setIsSubmitting(true);
     try {
-      // 1. Submit to internal API endpoint
+      // 1. Save a copy via the internal API endpoint
       await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        keepalive: true,
         body: JSON.stringify({
           name: name.trim(),
           phone: phone.trim(),
@@ -215,8 +233,9 @@ export default function ConsultationBookingCard({
           consultationDate: formattedDate,
           consultationTime: selectedTime,
           brief: notes.trim() || "Free Consultation Request via Booking Calendar",
-          preferredContact: "WhatsApp",
-          source: "consultation-booking-card",
+          preferredContact:
+            method === "email" ? "Email" : method === "whatsapp" ? "WhatsApp" : "Email or Phone",
+          source: `consultation-booking-card-${method}`,
         }),
       });
 
@@ -225,6 +244,7 @@ export default function ConsultationBookingCard({
         await fetch("/", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          keepalive: true,
           body: new URLSearchParams({
             "form-name": "free-consultation",
             name: name.trim(),
@@ -239,38 +259,33 @@ export default function ConsultationBookingCard({
       } catch (netlifyErr) {
         console.warn("Netlify consultation capture notice:", netlifyErr);
       }
-
-      setDraftedMessage(messageText);
-      setWhatsappUrl(targetWhatsappUrl);
-      setIsSubmitted(true);
-
-      // Trigger Confetti
-      confetti({
-        particleCount: 90,
-        spread: 60,
-        origin: { y: 0.6 },
-        colors: ["#2563EB", "#22C55E", "#38BDF8"],
-      });
-
-      // Attempt opening WhatsApp in a new tab immediately
-      try {
-        window.open(targetWhatsappUrl, "_blank");
-      } catch {
-        // Popups might be blocked; the prominent UI button handles it
-      }
-
-      if (onSuccess) {
-        onSuccess();
-      }
     } catch (err) {
-      console.error("Consultation booking error:", err);
-      // Even if network fails, we still draft the WhatsApp message so the user can send directly
-      setDraftedMessage(messageText);
-      setWhatsappUrl(targetWhatsappUrl);
-      setIsSubmitted(true);
+      // Even if saving fails, the visitor can still send via WhatsApp/email
+      console.error("Consultation booking save notice:", err);
     } finally {
       setIsSubmitting(false);
     }
+
+    setDraftedMessage(messageText);
+    setWhatsappUrl(targetWhatsappUrl);
+    setEmailUrl(targetEmailUrl);
+    setIsSubmitted(true);
+
+    confetti({
+      particleCount: 90,
+      spread: 60,
+      origin: { y: 0.6 },
+      colors: ["#2563EB", "#22C55E", "#38BDF8"],
+    });
+
+    if (onSuccess) {
+      onSuccess();
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await handleSend("save");
   };
 
   const handleReset = () => {
@@ -300,13 +315,20 @@ export default function ConsultationBookingCard({
           <div className="space-y-2 max-w-lg mx-auto">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Consultation Drafted</span>
+              <span>{sendMethod === "save" ? "Consultation Saved" : "Consultation Drafted"}</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] tracking-tight">
-              Ready to Send on WhatsApp.
+              {sendMethod === "save"
+                ? "We Have Your Details."
+                : sendMethod === "email"
+                ? "Ready to Send by Email."
+                : "Ready to Send on WhatsApp."}
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              We have saved your details. Click below to submit your pre-filled WhatsApp message directly to our UK team for fast confirmation.
+              We have saved your details.{" "}
+              {sendMethod === "save"
+                ? "Our UK team will confirm your slot by email or phone. Want a faster reply? Send the same details on WhatsApp or by email below."
+                : "If it didn't open automatically, use the buttons below to send your pre-filled message directly to our UK team for fast confirmation."}
             </p>
           </div>
 
@@ -314,7 +336,7 @@ export default function ConsultationBookingCard({
           <div className="max-w-md mx-auto bg-[#F8FAFD] border border-[#E2E8F0] rounded-2xl p-4 sm:p-5 text-left text-xs sm:text-[13px] leading-relaxed relative">
             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                Pre-Filled WhatsApp Message
+                Your Consultation Details
               </span>
               <button
                 type="button"
@@ -354,6 +376,13 @@ export default function ConsultationBookingCard({
               <Send className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               <span>Send Message on WhatsApp</span>
             </a>
+            <a
+              href={emailUrl}
+              className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-white font-bold text-sm shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              <Send className="w-4 h-4" />
+              <span>Send by Email Instead</span>
+            </a>
 
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
@@ -384,7 +413,7 @@ export default function ConsultationBookingCard({
               Select Your Preferred Date &amp; Time.
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">
-              Only important details required. We will draft your consultation booking on WhatsApp for instant confirmation.
+              Only important details required. Choose WhatsApp, email, or save — your booking details are filled in for you.
             </p>
           </div>
 
@@ -611,29 +640,16 @@ export default function ConsultationBookingCard({
             </div>
           )}
 
-          {/* Action Row */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
-            <p className="text-xs text-[#64748B] text-center sm:text-left">
+          {/* Action Row: WhatsApp / Email / Save */}
+          <div className="pt-3 border-t border-slate-100 space-y-3">
+            <EnquirySendOptions
+              onSend={handleSend}
+              isSubmitting={isSubmitting}
+              saveLabel="Save Booking"
+            />
+            <p className="text-xs text-[#64748B]">
               No pressure or sales obligation. Free advice &amp; fixed quotations.
             </p>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#14243A] hover:bg-blue-600 text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Reserving Slot &amp; Drafting Message...</span>
-                </>
-              ) : (
-                <>
-                  <span>Draft WhatsApp &amp; Book Consultation</span>
-                  <Send className="w-3.5 h-3.5" />
-                </>
-              )}
-            </button>
           </div>
         </form>
       )}

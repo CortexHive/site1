@@ -3,10 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   CheckCircle,
   AlertCircle,
-  Loader2,
   Mail,
   Phone,
   MessageSquare,
@@ -15,6 +13,12 @@ import {
 import confetti from "canvas-confetti";
 import { SITE_CONFIG } from "@/lib/config";
 import ConsultationBookingCard from "./consultation-booking-card";
+import EnquirySendOptions, {
+  EnquiryFallbackButtons,
+  buildEmailEnquiryUrl,
+  buildWhatsAppEnquiryUrl,
+  type EnquirySendMethod,
+} from "./enquiry-send-options";
 
 export type ProjectEnquiryData = {
   name: string;
@@ -96,74 +100,108 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
     setError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
+  const validate = (): boolean => {
     if (!formData.name.trim()) {
       setError("Please enter your name.");
-      return;
+      return false;
     }
     if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
       setError("Please enter a valid email address.");
-      return;
+      return false;
     }
     if (!formData.serviceRequired) {
       setError("Please select the service you require.");
-      return;
+      return false;
     }
     if (!formData.brief.trim() || formData.brief.trim().length < 8) {
       setError("Please provide a short project description (at least 8 characters).");
-      return;
+      return false;
     }
-
     setError(null);
-    setIsSubmitting(true);
+    return true;
+  };
 
+  const buildMessage = (): string => {
+    const lines = [
+      "Hello CortexHive! I'd like to make an enquiry:",
+      "",
+      `• Name: ${formData.name.trim()}`,
+    ];
+    if (formData.company.trim()) lines.push(`• Business: ${formData.company.trim()}`);
+    lines.push(`• Email: ${formData.email.trim()}`);
+    if (formData.phone.trim()) lines.push(`• Phone / WhatsApp: ${formData.phone.trim()}`);
+    lines.push(`• Service: ${formData.serviceRequired}`);
+    lines.push(`• Budget: ${formData.budget}`);
+    lines.push("", formData.brief.trim());
+    return lines.join("\n");
+  };
+
+  const whatsappUrl = buildWhatsAppEnquiryUrl(buildMessage());
+  const emailUrl = buildEmailEnquiryUrl(
+    `Enquiry: ${formData.serviceRequired} - CortexHive`,
+    buildMessage()
+  );
+
+  // Save a copy through the existing API + Netlify capture.
+  // strict=true surfaces failures (Save option); otherwise best-effort.
+  const saveCopy = async (method: EnquirySendMethod, strict: boolean) => {
+    const res = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        name: formData.name,
+        company: formData.company,
+        email: formData.email,
+        phone: formData.phone,
+        projectType: formData.serviceRequired,
+        budget: formData.budget,
+        brief: formData.brief,
+        preferredContact:
+          method === "whatsapp" ? "WhatsApp" : method === "email" ? "Email" : formData.preferredContact,
+        source: `form-${method}`,
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (strict && (!res.ok || !data?.success)) {
+      throw new Error(data?.error || "Unable to submit your enquiry right now. Please try again.");
+    }
     try {
-      // 1. Submit to internal API endpoint (Prisma SQLite, Firebase, Slack, Resend, Mailjet)
-      const res = await fetch("/api/leads", {
+      await fetch("/", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        keepalive: true,
+        body: new URLSearchParams({
+          "form-name": "contact",
           name: formData.name,
           company: formData.company,
           email: formData.email,
           phone: formData.phone,
-          projectType: formData.serviceRequired,
+          serviceRequired: formData.serviceRequired,
           budget: formData.budget,
-          brief: formData.brief,
           preferredContact: formData.preferredContact,
-          source: "form",
-        }),
+          brief: formData.brief,
+        }).toString(),
       });
+    } catch (netlifyErr) {
+      console.warn("Netlify form capture notice:", netlifyErr);
+    }
+  };
 
-      const data = await res.json();
+  const handleSend = async (method: EnquirySendMethod) => {
+    if (!validate()) return;
 
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Unable to submit your enquiry right now. Please try again.");
-      }
+    // Open WhatsApp / email first, synchronously, so popup blockers
+    // don't stop it; the copy is saved quietly straight after.
+    if (method === "whatsapp") {
+      window.open(whatsappUrl, "_blank");
+    } else if (method === "email") {
+      window.location.href = emailUrl;
+    }
 
-      // 2. Dual submit to Netlify Forms (native Netlify dashboard capture)
-      try {
-        await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            "form-name": "contact",
-            name: formData.name,
-            company: formData.company,
-            email: formData.email,
-            phone: formData.phone,
-            serviceRequired: formData.serviceRequired,
-            budget: formData.budget,
-            preferredContact: formData.preferredContact,
-            brief: formData.brief,
-          }).toString(),
-        });
-      } catch (netlifyErr) {
-        console.warn("Netlify form capture notice:", netlifyErr);
-      }
-
+    setIsSubmitting(true);
+    try {
+      await saveCopy(method, method === "save");
       setIsSubmitted(true);
       confetti({
         particleCount: 90,
@@ -180,6 +218,11 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await handleSend("save");
   };
 
   return (
@@ -300,17 +343,10 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
 
               <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 max-w-md w-full mb-6">
                 <p className="text-xs text-emerald-900 font-semibold mb-2.5">
-                  Need a quicker response? Message us directly on WhatsApp:
+                  If WhatsApp or your email app didn&apos;t open, send your
+                  details directly:
                 </p>
-                <a
-                  href={SITE_CONFIG.getWhatsAppLink("consultation")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
-                >
-                  <span>Chat on WhatsApp Now</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                <EnquiryFallbackButtons whatsappUrl={whatsappUrl} emailUrl={emailUrl} />
               </div>
 
               <button
@@ -469,32 +505,19 @@ export default function LeadForm({ defaultService }: { defaultService?: string }
                 </div>
               )}
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-100">
-                <p className="text-xs text-[#64748B] leading-relaxed text-center sm:text-left">
+              <div className="pt-3 border-t border-slate-100 space-y-3">
+                <EnquirySendOptions
+                  onSend={handleSend}
+                  isSubmitting={isSubmitting}
+                  saveLabel="Save Enquiry"
+                />
+                <p className="text-xs text-[#64748B] leading-relaxed">
                   Protected by our{" "}
                   <a href="/privacy" className="underline hover:text-[#14243A]">
                     Privacy Policy
                   </a>
                   . No obligation &amp; zero spam.
                 </p>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending Enquiry...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Enquiry</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
               </div>
             </form>
           )}

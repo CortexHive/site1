@@ -1,9 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle, AlertCircle, Loader2, ArrowRight, Bot } from "lucide-react";
+import { CheckCircle, AlertCircle, Bot } from "lucide-react";
 import confetti from "canvas-confetti";
-import { SITE_CONFIG } from "@/lib/config";
+import EnquirySendOptions, {
+  EnquiryFallbackButtons,
+  buildEmailEnquiryUrl,
+  buildWhatsAppEnquiryUrl,
+  type EnquirySendMethod,
+} from "./enquiry-send-options";
 
 interface ReceptionistFormData {
   businessName: string;
@@ -91,68 +96,101 @@ export default function AiReceptionistForm() {
     setError(null);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const buildMessage = (): string => {
+    const lines = [
+      "Hello CortexHive! I'd like to enquire about your AI Receptionist:",
+      "",
+      `• Name: ${formData.contactPerson.trim()}`,
+      `• Business: ${formData.businessName.trim()}`,
+      `• Email: ${formData.email.trim()}`,
+      `• Phone: ${formData.phone.trim()}`,
+      `• Business Type: ${formData.businessType}`,
+      `• Call Volume: ${formData.callVolume}`,
+      `• Current Phone Setup: ${formData.currentPhoneSystem}`,
+      `• Interested In: ${formData.aiFeatures.join(", ")}`,
+    ];
+    if (formData.notes.trim()) lines.push("", formData.notes.trim());
+    return lines.join("\n");
+  };
 
-    if (!formData.contactPerson.trim() || !formData.email.trim() || !formData.phone.trim()) {
-      setError("Please provide your name, email address, and telephone number.");
-      return;
+  const whatsappUrl = buildWhatsAppEnquiryUrl(buildMessage());
+  const emailUrl = buildEmailEnquiryUrl(
+    "AI Receptionist Enquiry - CortexHive",
+    buildMessage()
+  );
+
+  // Save a copy through the existing API + Netlify capture.
+  // strict=true surfaces failures (Save option); otherwise best-effort.
+  const saveCopy = async (method: EnquirySendMethod, strict: boolean) => {
+    const res = await fetch("/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        name: formData.contactPerson,
+        company: formData.businessName,
+        email: formData.email,
+        phone: formData.phone,
+        projectType: "AI Receptionist",
+        businessType: formData.businessType,
+        callVolume: formData.callVolume,
+        currentPhoneSystem: formData.currentPhoneSystem,
+        aiFeatures: formData.aiFeatures.join(", "),
+        brief: `AI Receptionist Consultation Request.\nIndustry: ${formData.businessType}\nCall Volume: ${formData.callVolume}\nCurrent System: ${formData.currentPhoneSystem}\nFeatures: ${formData.aiFeatures.join(", ")}\nNotes: ${formData.notes || "None"}`,
+        preferredContact:
+          method === "whatsapp" ? "WhatsApp" : method === "email" ? "Email" : "Phone",
+        source: `ai-receptionist-form-${method}`,
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (strict && (!res.ok || !data?.success)) {
+      throw new Error(data?.error || "Unable to submit request. Please try again.");
     }
-
-    if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      setError("Please provide a valid email address.");
-      return;
-    }
-
-    setIsSubmitting(true);
-    setError(null);
-
     try {
-      const res = await fetch("/api/leads", {
+      await fetch("/", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.contactPerson,
-          company: formData.businessName,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        keepalive: true,
+        body: new URLSearchParams({
+          "form-name": "ai-receptionist",
+          contactPerson: formData.contactPerson,
+          businessName: formData.businessName,
           email: formData.email,
           phone: formData.phone,
-          projectType: "AI Receptionist",
           businessType: formData.businessType,
           callVolume: formData.callVolume,
           currentPhoneSystem: formData.currentPhoneSystem,
           aiFeatures: formData.aiFeatures.join(", "),
-          brief: `AI Receptionist Consultation Request.\nIndustry: ${formData.businessType}\nCall Volume: ${formData.callVolume}\nCurrent System: ${formData.currentPhoneSystem}\nFeatures: ${formData.aiFeatures.join(", ")}\nNotes: ${formData.notes || "None"}`,
-          preferredContact: "Phone",
-          source: "ai-receptionist-form",
-        }),
+          notes: formData.notes,
+        }).toString(),
       });
+    } catch (netlifyErr) {
+      console.warn("Netlify AI Receptionist form notice:", netlifyErr);
+    }
+  };
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Unable to submit request. Please try again.");
-      }
+  const handleSend = async (method: EnquirySendMethod) => {
+    if (!formData.contactPerson.trim() || !formData.email.trim() || !formData.phone.trim()) {
+      setError("Please provide your name, email address, and telephone number.");
+      return;
+    }
+    if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      setError("Please provide a valid email address.");
+      return;
+    }
+    setError(null);
 
-      try {
-        await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            "form-name": "ai-receptionist",
-            contactPerson: formData.contactPerson,
-            businessName: formData.businessName,
-            email: formData.email,
-            phone: formData.phone,
-            businessType: formData.businessType,
-            callVolume: formData.callVolume,
-            currentPhoneSystem: formData.currentPhoneSystem,
-            aiFeatures: formData.aiFeatures.join(", "),
-            notes: formData.notes,
-          }).toString(),
-        });
-      } catch (netlifyErr) {
-        console.warn("Netlify AI Receptionist form notice:", netlifyErr);
-      }
+    // Open WhatsApp / email first, synchronously, so popup blockers
+    // don't stop it; the copy is saved quietly straight after.
+    if (method === "whatsapp") {
+      window.open(whatsappUrl, "_blank");
+    } else if (method === "email") {
+      window.location.href = emailUrl;
+    }
 
+    setIsSubmitting(true);
+    try {
+      await saveCopy(method, method === "save");
       setIsSubmitted(true);
       confetti({
         particleCount: 90,
@@ -166,6 +204,11 @@ export default function AiReceptionistForm() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await handleSend("save");
   };
 
   return (
@@ -185,18 +228,11 @@ export default function AiReceptionistForm() {
           </p>
 
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 max-w-md w-full mb-6">
-            <p className="text-xs text-emerald-900 font-semibold mb-2">
-              Want to speak with us right away?
+            <p className="text-xs text-emerald-900 font-semibold mb-2.5">
+              If WhatsApp or your email app didn&apos;t open, send your
+              details directly:
             </p>
-            <a
-              href={SITE_CONFIG.getWhatsAppLink("ai-receptionist")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
-            >
-              <span>Connect on WhatsApp Now</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            <EnquiryFallbackButtons whatsappUrl={whatsappUrl} emailUrl={emailUrl} />
           </div>
 
           <button
@@ -416,28 +452,15 @@ export default function AiReceptionistForm() {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
+          <div className="pt-3 border-t border-slate-100 space-y-3">
+            <EnquirySendOptions
+              onSend={handleSend}
+              isSubmitting={isSubmitting}
+              saveLabel="Save Enquiry"
+            />
             <p className="text-xs text-[#64748B]">
               Protected by our <a href="/privacy" className="underline hover:text-[#14243A]">Privacy Policy</a>.
             </p>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Sending...</span>
-                </>
-              ) : (
-                <>
-                  <span>Request Consultation</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
           </div>
         </form>
       )}
