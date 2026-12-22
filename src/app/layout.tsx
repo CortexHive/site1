@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import SvgStrip from "@/components/svg-strip";
 import ChatbotWidget from "@/components/chatbot-widget";
 import ScrollToTop from "@/components/scroll-to-top";
 import FloatingWhatsApp from "@/components/floating-whatsapp";
@@ -98,7 +99,6 @@ const jsonLd = {
       image: "https://cortexhive.co.uk/cortexhive-logo-share.png",
       description:
         "UK digital technology, software development and AI automation agency delivering business websites, 24/7 AI receptionists, workflow automation and custom software.",
-      telephone: "+447950501323",
       email: "info@cortexhive.co.uk",
       address: {
         "@type": "PostalAddress",
@@ -121,7 +121,6 @@ const jsonLd = {
       url: "https://cortexhive.co.uk",
       image: "https://cortexhive.co.uk/cortexhive-logo-share.png",
       priceRange: "£99 - £5000+",
-      telephone: "+447950501323",
       email: "info@cortexhive.co.uk",
       areaServed: {
         "@type": "Country",
@@ -216,6 +215,7 @@ export default function RootLayout({
         <ScrollProgressBar />
         <Header />
         <main className="flex-grow">{children}</main>
+        <SvgStrip />
         <Footer />
         <ConsultationModal />
         <ChatbotWidget />

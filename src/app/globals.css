@@ -169,3 +169,12 @@
 @media (prefers-reduced-motion: reduce) {
   .gradient-text-animated { animation: none; }
 }
+
+/* Senior revamp: visible fast inline-SVG motion */
+.svg-wave{transform-origin:center;animation:svg-wave 1.15s ease-in-out infinite}
+.svg-dash{stroke-dasharray:7 9;animation:svg-dash 2.4s linear infinite}
+.svg-float{animation:svg-float 4s ease-in-out infinite}
+@keyframes svg-wave{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.15)}}
+@keyframes svg-dash{to{stroke-dashoffset:-64}}
+@keyframes svg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.svg-wave,.svg-dash,.svg-float{animation:none}}
