@@ -218,13 +218,13 @@ export default function AiReceptionistForm() {
           <div className="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-5">
             <CheckCircle className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] mb-2">
+          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] mb-2">
             AI Receptionist Enquiry Received
           </h3>
           <p className="text-[#475569] text-sm sm:text-base max-w-lg mb-6 leading-relaxed">
-            Thank you, <strong className="text-[#14243A]">{formData.contactPerson}</strong>. We have received your enquiry for{" "}
+            Thank you, <strong className="text-[#0C4A6E]">{formData.contactPerson}</strong>. We have received your enquiry for{" "}
             <strong className="text-blue-600">{formData.businessName || "your business"}</strong> and will contact you at{" "}
-            <strong className="text-[#14243A]">{formData.phone}</strong> or <strong className="text-[#14243A]">{formData.email}</strong> within 24 hours.
+            <strong className="text-[#0C4A6E]">{formData.phone}</strong> or <strong className="text-[#0C4A6E]">{formData.email}</strong> within 24 hours.
           </p>
 
           <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 max-w-md w-full mb-6">
@@ -241,7 +241,7 @@ export default function AiReceptionistForm() {
               setFormData(INITIAL_FORM);
               setIsSubmitted(false);
             }}
-            className="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#14243A] transition-colors"
+            className="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-[#0C4A6E] transition-colors"
           >
             Submit Another Enquiry
           </button>
@@ -263,7 +263,7 @@ export default function AiReceptionistForm() {
               <Bot className="w-3.5 h-3.5 text-blue-600" />
               <span>AI Receptionist Consultation</span>
             </div>
-            <h2 className="text-2xl font-extrabold text-[#14243A]">
+            <h2 className="text-2xl font-extrabold text-[#0C4A6E]">
               Tell Us About Your Call Handling Needs
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] mt-1">
@@ -273,7 +273,7 @@ export default function AiReceptionistForm() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="ar-person" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-person" className="text-xs font-bold text-[#0C4A6E]">
                 Your Name <span className="text-blue-600">*</span>
               </label>
               <input
@@ -284,12 +284,12 @@ export default function AiReceptionistForm() {
                 value={formData.contactPerson}
                 onChange={handleChange}
                 placeholder="e.g. David Miller"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#0C4A6E] focus:outline-none transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ar-business" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-business" className="text-xs font-bold text-[#0C4A6E]">
                 Business Name <span className="text-blue-600">*</span>
               </label>
               <input
@@ -300,12 +300,12 @@ export default function AiReceptionistForm() {
                 value={formData.businessName}
                 onChange={handleChange}
                 placeholder="e.g. Apex Plumbing & Heating"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#0C4A6E] focus:outline-none transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ar-email" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-email" className="text-xs font-bold text-[#0C4A6E]">
                 Email Address <span className="text-blue-600">*</span>
               </label>
               <input
@@ -316,12 +316,12 @@ export default function AiReceptionistForm() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="david@apexplumbing.co.uk"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#0C4A6E] focus:outline-none transition-colors"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ar-phone" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-phone" className="text-xs font-bold text-[#0C4A6E]">
                 Telephone / Mobile <span className="text-blue-600">*</span>
               </label>
               <input
@@ -332,14 +332,14 @@ export default function AiReceptionistForm() {
                 value={formData.phone}
                 onChange={handleChange}
                 placeholder="e.g. 07123 456789"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#0C4A6E] focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="ar-type" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-type" className="text-xs font-bold text-[#0C4A6E]">
                 Business Type
               </label>
               <select
@@ -347,7 +347,7 @@ export default function AiReceptionistForm() {
                 name="businessType"
                 value={formData.businessType}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#0C4A6E] focus:outline-none transition-colors"
               >
                 {BUSINESS_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -358,7 +358,7 @@ export default function AiReceptionistForm() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ar-volume" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-volume" className="text-xs font-bold text-[#0C4A6E]">
                 Estimated Call Volume
               </label>
               <select
@@ -366,7 +366,7 @@ export default function AiReceptionistForm() {
                 name="callVolume"
                 value={formData.callVolume}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#0C4A6E] focus:outline-none transition-colors"
               >
                 {CALL_VOLUMES.map((v) => (
                   <option key={v} value={v}>
@@ -377,7 +377,7 @@ export default function AiReceptionistForm() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="ar-system" className="text-xs font-bold text-[#14243A]">
+              <label htmlFor="ar-system" className="text-xs font-bold text-[#0C4A6E]">
                 Current Phone Setup
               </label>
               <select
@@ -385,7 +385,7 @@ export default function AiReceptionistForm() {
                 name="currentPhoneSystem"
                 value={formData.currentPhoneSystem}
                 onChange={handleChange}
-                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#14243A] focus:outline-none transition-colors"
+                className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-xs text-[#0C4A6E] focus:outline-none transition-colors"
               >
                 {PHONE_SYSTEMS.map((s) => (
                   <option key={s} value={s}>
@@ -397,7 +397,7 @@ export default function AiReceptionistForm() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-bold text-[#14243A] block">
+            <span className="text-xs font-bold text-[#0C4A6E] block">
               Capabilities You Are Interested In
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -410,7 +410,7 @@ export default function AiReceptionistForm() {
                     onClick={() => toggleFeature(feat)}
                     className={`p-2.5 rounded-xl border text-left flex items-center justify-between text-xs transition-all ${
                       checked
-                        ? "border-blue-600 bg-blue-50/60 font-semibold text-[#14243A]"
+                        ? "border-blue-600 bg-blue-50/60 font-semibold text-[#0C4A6E]"
                         : "border-slate-200 bg-[#F8FAFD] text-[#475569] hover:bg-slate-100/70"
                     }`}
                   >
@@ -431,7 +431,7 @@ export default function AiReceptionistForm() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="ar-notes" className="text-xs font-bold text-[#14243A]">
+            <label htmlFor="ar-notes" className="text-xs font-bold text-[#0C4A6E]">
               Additional Notes or Questions (Optional)
             </label>
             <textarea
@@ -441,7 +441,7 @@ export default function AiReceptionistForm() {
               value={formData.notes}
               onChange={handleChange}
               placeholder="Tell us about the types of calls you receive..."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#14243A] focus:outline-none transition-colors resize-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-[#F8FAFD] focus:bg-white focus:border-blue-600 text-sm text-[#0C4A6E] focus:outline-none transition-colors resize-none"
             />
           </div>
 
@@ -459,7 +459,7 @@ export default function AiReceptionistForm() {
               saveLabel="Save Enquiry"
             />
             <p className="text-xs text-[#64748B]">
-              Protected by our <a href="/privacy" className="underline hover:text-[#14243A]">Privacy Policy</a>.
+              Protected by our <a href="/privacy" className="underline hover:text-[#0C4A6E]">Privacy Policy</a>.
             </p>
           </div>
         </form>

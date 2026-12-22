@@ -122,7 +122,7 @@ const jsonLd = {
 
 export default function AiAgentsPage() {
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -132,9 +132,9 @@ export default function AiAgentsPage() {
         {/* Hero */}
         <div className="text-center max-w-4xl mx-auto space-y-5">
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#64748B]">
-            <Link href="/" className="hover:text-[#14243A] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#0C4A6E] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#14243A] font-semibold">Custom AI Agents</span>
+            <span className="text-[#0C4A6E] font-semibold">Custom AI Agents</span>
           </nav>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider">
@@ -142,7 +142,7 @@ export default function AiAgentsPage() {
             <span>Custom AI Agents UK</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#0C4A6E] tracking-tight leading-[1.1]">
             Intelligent AI Assistants Trained Around Your Business.
           </h1>
 
@@ -153,7 +153,7 @@ export default function AiAgentsPage() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
             <a
               href="#quote-form"
-              className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#0C4A6E] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <span>Discuss Your Custom AI Agent</span>
               <ArrowRight className="w-4 h-4" />
@@ -162,7 +162,7 @@ export default function AiAgentsPage() {
               href={SITE_CONFIG.getWhatsAppLink("ai-agents")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-xl bg-white hover:bg-[#F5F8FC] border border-slate-300 text-[#14243A] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              className="px-7 py-3.5 rounded-xl bg-white hover:bg-[#F5F8FC] border border-slate-300 text-[#0C4A6E] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>Chat on WhatsApp</span>
             </a>
@@ -173,7 +173,7 @@ export default function AiAgentsPage() {
         <section className="bg-[#F8FAFD] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] space-y-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">The Challenge</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] mt-1">
               Why Off-the-Shelf Bots Fall Short
             </h2>
           </div>
@@ -181,7 +181,7 @@ export default function AiAgentsPage() {
             {PROBLEMS.map((p) => (
               <div key={p.title} className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-2">
                 <AlertCircle className="w-5 h-5 text-blue-600" />
-                <h3 className="text-base font-bold text-[#14243A]">{p.title}</h3>
+                <h3 className="text-base font-bold text-[#0C4A6E]">{p.title}</h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{p.desc}</p>
               </div>
             ))}
@@ -192,7 +192,7 @@ export default function AiAgentsPage() {
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Capabilities</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#14243A] mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C4A6E] mt-1">
               What Custom AI Agents Can Do
             </h2>
           </div>
@@ -204,7 +204,7 @@ export default function AiAgentsPage() {
                   <div className="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-blue-600 flex items-center justify-center shadow-2xs">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[#14243A]">{f.title}</h3>
+                  <h3 className="text-base font-bold text-[#0C4A6E]">{f.title}</h3>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{f.desc}</p>
                 </div>
               );
@@ -214,13 +214,13 @@ export default function AiAgentsPage() {
 
         {/* FAQs */}
         <section className="max-w-4xl mx-auto space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] text-center">
             Custom AI Agents FAQs
           </h2>
           <div className="space-y-3">
             {FAQS.map((faq) => (
               <div key={faq.q} className="p-5 rounded-2xl bg-[#F8FAFD] border border-[#E2E8F0]">
-                <h3 className="text-sm sm:text-base font-bold text-[#14243A] mb-1.5">{faq.q}</h3>
+                <h3 className="text-sm sm:text-base font-bold text-[#0C4A6E] mb-1.5">{faq.q}</h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{faq.a}</p>
               </div>
             ))}

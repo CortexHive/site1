@@ -29,7 +29,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 bg-white relative z-10" id="process">
+    <section className="py-16 bg-white relative z-10" id="process">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">

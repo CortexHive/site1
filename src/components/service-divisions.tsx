@@ -101,7 +101,7 @@ export default function ServiceDivisions() {
   return (
     <section
       id="services"
-      className="py-14 sm:py-20 bg-white border-b border-black/[0.06]"
+      className="py-14 sm:py-14 bg-white border-b border-black/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Header + Minimal Apple Segmented Control */}

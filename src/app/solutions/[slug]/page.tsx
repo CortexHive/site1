@@ -67,7 +67,7 @@ export default function SolutionExplainerPage({
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -79,7 +79,7 @@ export default function SolutionExplainerPage({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-[#14243A] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-[#0C4A6E] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to CortexHive Home</span>
@@ -90,7 +90,7 @@ export default function SolutionExplainerPage({
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0C4A6E] tracking-tight leading-[1.1]">
             {solution.title} — in plain English.
           </h1>
 

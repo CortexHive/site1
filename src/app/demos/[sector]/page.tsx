@@ -64,7 +64,7 @@ export default function SectorDemoPage({
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -75,7 +75,7 @@ export default function SectorDemoPage({
         <div className="space-y-4 max-w-3xl">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-[#14243A] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-[#0C4A6E] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to CortexHive Home</span>
@@ -86,13 +86,13 @@ export default function SectorDemoPage({
             <span>Sample setup</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0C4A6E] tracking-tight leading-[1.1]">
             {demo.sectorName}: a sample website that wins jobs.
           </h1>
 
           <p className="text-sm sm:text-lg text-[#475569] leading-relaxed">
             See how our team combines a fast mobile website, an AI receptionist that answers day and night, WhatsApp quotes, and local Google visibility for{" "}
-            <strong className="text-[#14243A]">{demo.sectorName.toLowerCase()}</strong>.
+            <strong className="text-[#0C4A6E]">{demo.sectorName.toLowerCase()}</strong>.
           </p>
         </div>
 

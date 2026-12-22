@@ -86,7 +86,7 @@ export default function ConsultationModal() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-[#14243A] transition-colors z-20"
+              className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-[#0C4A6E] transition-colors z-20"
               aria-label="Close consultation modal"
             >
               <X className="w-4 h-4" />

@@ -26,7 +26,7 @@ const TRADES = [
 
 export default function HomeTradesSpotlight() {
   return (
-    <section className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+    <section className="py-14 sm:py-14 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Offer Details */}

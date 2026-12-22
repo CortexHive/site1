@@ -297,11 +297,11 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 text-center">
         <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#64748B] mb-5">
-          <Link href="/" className="hover:text-[#14243A] transition-colors">Home</Link>
+          <Link href="/" className="hover:text-[#0C4A6E] transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-[#14243A] transition-colors">Industries</Link>
+          <Link href="/services" className="hover:text-[#0C4A6E] transition-colors">Industries</Link>
           <span>/</span>
-          <span className="text-[#14243A] font-semibold">{data.badge}</span>
+          <span className="text-[#0C4A6E] font-semibold">{data.badge}</span>
         </nav>
 
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-700 uppercase tracking-widest mb-6">
@@ -309,7 +309,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
           <span>{data.badge}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#14243A] tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#0C4A6E] tracking-tight leading-tight max-w-4xl mx-auto mb-6">
           {data.heading}
         </h1>
 
@@ -345,7 +345,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-2">
               Common Challenges
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#14243A] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C4A6E] tracking-tight">
               Problems We Solve For Your Industry
             </h2>
           </div>
@@ -356,7 +356,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
                 <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center mb-4">
                   0{i + 1}
                 </div>
-                <h3 className="text-base font-bold text-[#14243A] mb-2">{item.title}</h3>
+                <h3 className="text-base font-bold text-[#0C4A6E] mb-2">{item.title}</h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -365,13 +365,13 @@ export default function IndustryPage({ params }: { params: { industry: string } 
       </section>
 
       {/* Solutions & Inclusions */}
-      <section className="py-20 bg-white border-b border-[#E2E8F0]">
+      <section className="py-14 bg-white border-b border-[#E2E8F0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block mb-2">
               Engineering Solutions
             </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#14243A] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C4A6E] tracking-tight">
               Tailored Architecture For Your Needs
             </h2>
           </div>
@@ -384,7 +384,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="text-xl font-bold text-[#14243A]">{sol.name}</h3>
+                    <h3 className="text-xl font-bold text-[#0C4A6E]">{sol.name}</h3>
                     <span className="text-xs font-mono font-bold px-2 py-1 rounded bg-slate-100 text-slate-700">{sol.scope}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-[#475569] mb-6 leading-relaxed">
@@ -404,7 +404,7 @@ export default function IndustryPage({ params }: { params: { industry: string } 
 
           {/* Key Inclusions Strip */}
           <div className="bg-[#F5F8FC] border border-[#E2E8F0] rounded-2xl p-6 sm:p-8">
-            <h4 className="text-sm font-bold text-[#14243A] mb-4 text-center sm:text-left">
+            <h4 className="text-sm font-bold text-[#0C4A6E] mb-4 text-center sm:text-left">
               Every Solution Delivered by CortexHive Includes:
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">

@@ -130,7 +130,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-24 bg-slate-50/50 border-t border-slate-200 relative overflow-hidden">
+    <section id="services" className="py-16 bg-slate-50/50 border-t border-slate-200 relative overflow-hidden">
       {/* Background grid accent */}
       <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full filter blur-[150px] pointer-events-none" />

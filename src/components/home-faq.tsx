@@ -107,7 +107,7 @@ export default function HomeFaq() {
             </div>
 
             {/* Luxury Metallic Blue Studio Concierge Card */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#0B0D12] via-[#131824] to-[#0B0D12] border border-white/10 p-6 sm:p-7 text-white shadow-editorial space-y-5">
+            <div className="rounded-2xl bg-gradient-to-br from-[#0B0D12] via-[#164E63] to-[#0B0D12] border border-white/10 p-6 sm:p-7 text-white shadow-editorial space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200">
                   <ShieldCheck className="w-4 h-4 text-[#60A5FA]" />

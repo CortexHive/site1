@@ -38,7 +38,7 @@ export default function EnquirySendOptions({
 }: EnquirySendOptionsProps) {
   return (
     <div className="space-y-2.5">
-      <p className="text-xs font-bold text-[#14243A]">
+      <p className="text-xs font-bold text-[#0C4A6E]">
         How would you like to send this enquiry?
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -55,7 +55,7 @@ export default function EnquirySendOptions({
           type="button"
           disabled={isSubmitting}
           onClick={() => onSend("email")}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-blue-600 hover:bg-[#0C4A6E] text-xs sm:text-sm font-semibold text-white transition-colors shadow-xs disabled:opacity-50"
         >
           <Mail className="w-4 h-4" />
           <span>Email Enquiry</span>
@@ -63,7 +63,7 @@ export default function EnquirySendOptions({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-600 text-xs sm:text-sm font-semibold text-[#14243A] transition-colors shadow-xs disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white border border-slate-300 hover:border-blue-600 hover:text-blue-600 text-xs sm:text-sm font-semibold text-[#0C4A6E] transition-colors shadow-xs disabled:opacity-50"
         >
           {isSubmitting ? (
             <>
@@ -113,7 +113,7 @@ export function EnquiryFallbackButtons({
       </a>
       <a
         href={emailUrl}
-        className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-[#14243A] text-xs font-bold text-white transition-colors"
+        className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 hover:bg-[#0C4A6E] text-xs font-bold text-white transition-colors"
       >
         <Mail className="w-4 h-4" />
         <span>Send by Email</span>

@@ -33,7 +33,7 @@ const STEPS = [
 
 export default function HomeAiReceptionistSpotlight() {
   return (
-    <section id="ai-receptionist" className="relative overflow-hidden border-b border-blue-100 bg-gradient-to-b from-white via-sky-50/70 to-white py-14 sm:py-20">
+    <section id="ai-receptionist" className="relative overflow-hidden border-b border-blue-100 bg-gradient-to-b from-white via-sky-50/70 to-white py-14 sm:py-14">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 top-0 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.25)_0%,transparent_70%)]"

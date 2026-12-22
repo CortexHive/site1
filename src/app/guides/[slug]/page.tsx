@@ -75,7 +75,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -86,7 +86,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <Link
             href="/guides"
-            className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:text-[#14243A] transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:text-[#0C4A6E] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>All UK Business Guides</span>
@@ -104,7 +104,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
             {guide.category}
           </span>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#14243A] tracking-tight leading-[1.12]">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0C4A6E] tracking-tight leading-[1.12]">
             {guide.title}
           </h1>
 
@@ -120,7 +120,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
           </h2>
           <ul className="space-y-2.5">
             {guide.takeaways.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#14243A] font-medium">
+              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#0C4A6E] font-medium">
                 <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
@@ -132,7 +132,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
         <div className="space-y-8">
           {guide.sections.map((sec, idx) => (
             <section key={idx} className="space-y-3.5">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#14243A] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0C4A6E] tracking-tight">
                 {sec.heading}
               </h2>
               {sec.paragraphs.map((p, pIdx) => (
@@ -158,7 +158,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
         </div>
 
         {/* Related Service CTA */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#14243A] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#0C4A6E] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
               Recommended Next Step
@@ -178,7 +178,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
 
         {/* Related Guides */}
         <section className="pt-6 border-t border-[#E2E8F0] space-y-4">
-          <h2 className="text-lg font-extrabold text-[#14243A]">
+          <h2 className="text-lg font-extrabold text-[#0C4A6E]">
             More Practical UK Guides
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -191,7 +191,7 @@ export default function GuideDetailPage({ params }: { params: { slug: string } }
                 <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
                   {rel.category} • {rel.readTime}
                 </span>
-                <h3 className="text-sm font-bold text-[#14243A] leading-snug">
+                <h3 className="text-sm font-bold text-[#0C4A6E] leading-snug">
                   {rel.title}
                 </h3>
               </Link>

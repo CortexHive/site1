@@ -47,11 +47,11 @@ export function Reveal3D({
 }: Reveal3DProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y, scale: 0.985 }}
+      initial={{ opacity: 1, y: Math.min(y, 4), scale: 1 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.55,
+        duration: 0.25,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

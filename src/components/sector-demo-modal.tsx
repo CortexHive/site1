@@ -69,7 +69,7 @@ export default function SectorDemoModal({
                   <Box className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-xl font-extrabold text-[#14243A] leading-tight">
+                  <h2 className="text-base sm:text-xl font-extrabold text-[#0C4A6E] leading-tight">
                     See a sample website for your trade
                   </h2>
                   <p className="text-xs sm:text-sm text-[#64748B] leading-snug">
@@ -82,7 +82,7 @@ export default function SectorDemoModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-[#14243A] transition-colors cursor-pointer"
+                className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-[#0C4A6E] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

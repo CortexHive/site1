@@ -82,7 +82,7 @@ export default function Services() {
   const router = useRouter();
 
   return (
-    <section className="py-24 bg-slate-50 border-y border-slate-200 relative z-10" id="services">
+    <section className="py-16 bg-slate-50 border-y border-slate-200 relative z-10" id="services">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">

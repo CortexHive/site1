@@ -169,7 +169,7 @@ export default function Pathway2BlueprintShowcase({
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                   isPlaying
                     ? "bg-red-600 hover:bg-red-700 text-white"
-                    : "bg-blue-600 hover:bg-[#14243A] text-white"
+                    : "bg-blue-600 hover:bg-[#0C4A6E] text-white"
                 }`}
               >
                 {isPlaying ? (
@@ -211,7 +211,7 @@ export default function Pathway2BlueprintShowcase({
                 <Link
                   href={`/solutions/${solution.slug}`}
                   onClick={onCloseModal}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-[#14243A]"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-[#0C4A6E]"
                 >
                   <span>Full Page</span>
                   <ExternalLink className="w-3 h-3" />
@@ -259,8 +259,8 @@ export default function Pathway2BlueprintShowcase({
                     aria-label={`Step ${stage.step}: ${stage.title}`}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center gap-1.5 rounded-full transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? "bg-[#14243A] text-white px-3 py-1.5 shadow-lg ring-4 ring-blue-500/35 scale-105"
-                        : "bg-white/95 text-[#14243A] hover:bg-blue-600 hover:text-white px-2.5 py-1 shadow-md border border-slate-200"
+                        ? "bg-[#0C4A6E] text-white px-3 py-1.5 shadow-lg ring-4 ring-blue-500/35 scale-105"
+                        : "bg-white/95 text-[#0C4A6E] hover:bg-blue-600 hover:text-white px-2.5 py-1 shadow-md border border-slate-200"
                     }`}
                   >
                     <span
@@ -282,11 +282,11 @@ export default function Pathway2BlueprintShowcase({
               {/* Plain-English Active Step Banner */}
               <div className="absolute bottom-3 left-3 right-3 z-10 bg-white/95 backdrop-blur-md border border-cyan-200 rounded-xl px-3.5 py-2.5 shadow-md flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-[#14243A] text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
+                  <span className="w-7 h-7 rounded-lg bg-[#0C4A6E] text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0">
                     {currentStage.step}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[13px] sm:text-sm font-extrabold text-[#14243A] leading-snug">
+                    <div className="text-[13px] sm:text-sm font-extrabold text-[#0C4A6E] leading-snug">
                       {currentStage.title}
                     </div>
                     <div className="text-[11px] sm:text-xs text-[#475569] leading-snug">
@@ -319,8 +319,8 @@ export default function Pathway2BlueprintShowcase({
                     isActive
                       ? "bg-gradient-to-br from-blue-600 to-cyan-500 text-white border-transparent shadow-md shadow-blue-500/30"
                       : isCompleted
-                      ? "bg-blue-50/60 border-blue-200 text-[#14243A]"
-                      : "bg-white border-[#E2E8F0] hover:border-slate-300 text-[#14243A]"
+                      ? "bg-blue-50/60 border-blue-200 text-[#0C4A6E]"
+                      : "bg-white border-[#E2E8F0] hover:border-slate-300 text-[#0C4A6E]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
@@ -354,7 +354,7 @@ export default function Pathway2BlueprintShowcase({
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-cyan-200 flex items-start gap-3">
             <Sparkles className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="text-sm font-extrabold text-[#14243A]">
+              <div className="text-sm font-extrabold text-[#0C4A6E]">
                 Step {currentStage.step}: {currentStage.title}
                 <span className="ml-2 align-middle text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-600 text-white">
                   {currentStage.outputBadge}
@@ -374,7 +374,7 @@ export default function Pathway2BlueprintShowcase({
               <Box className="w-3.5 h-3.5" />
               {solution.eyebrow}
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#14243A] tracking-tight leading-snug">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C4A6E] tracking-tight leading-snug">
               {solution.headline}
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -391,7 +391,7 @@ export default function Pathway2BlueprintShowcase({
               {solution.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-xs text-[#14243A] leading-relaxed"
+                  className="flex items-start gap-2 text-xs text-[#0C4A6E] leading-relaxed"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 flex-shrink-0 mt-0.5" />
                   <span>{item}</span>
@@ -423,7 +423,7 @@ export default function Pathway2BlueprintShowcase({
               </span>
               <ArrowRight className="w-3.5 h-3.5 text-blue-600 group-hover:translate-x-0.5 transition-transform" />
             </div>
-            <div className="text-xs font-extrabold text-[#14243A] mt-1">
+            <div className="text-xs font-extrabold text-[#0C4A6E] mt-1">
               {solution.liveProof.name}
             </div>
             <p className="text-[11px] text-[#475569] mt-0.5">

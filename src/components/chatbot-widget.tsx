@@ -144,7 +144,7 @@ export default function ChatbotWidget() {
                   i % 2 === 1 ? (
                     <strong
                       key={i}
-                      className={isUser ? "text-white font-bold" : "text-[#14243A] font-bold"}
+                      className={isUser ? "text-white font-bold" : "text-[#0C4A6E] font-bold"}
                     >
                       {chunk}
                     </strong>
@@ -172,7 +172,7 @@ export default function ChatbotWidget() {
             className="mb-3 w-[340px] sm:w-[390px] h-[520px] max-h-[calc(100vh-7rem)] max-w-[calc(100vw-2.5rem)] rounded-2xl bg-white flex flex-col shadow-2xl overflow-hidden border border-slate-200"
           >
             {/* Header */}
-            <div className="p-4 bg-[#14243A] flex items-center justify-between border-b border-slate-800">
+            <div className="p-4 bg-[#0C4A6E] flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white">
                   <Bot className="w-5 h-5" />
@@ -309,7 +309,7 @@ export default function ChatbotWidget() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#14243A] hover:bg-blue-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 border border-slate-700"
+        className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#0C4A6E] hover:bg-blue-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-200 border border-slate-700"
         aria-label="Toggle CortexHive Assistant"
       >
         {isOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6" />}

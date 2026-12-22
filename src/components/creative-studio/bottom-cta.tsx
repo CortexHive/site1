@@ -20,14 +20,14 @@ export default function BottomCTA() {
   };
 
   return (
-    <section className="py-20 bg-white relative z-10">
+    <section className="py-14 bg-white relative z-10">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[2.5rem] px-8 py-16 sm:py-20 text-center shadow-xl flex flex-col items-center justify-center space-y-8 bg-purple-950 group"
+          className="relative overflow-hidden rounded-[2.5rem] px-8 py-16 sm:py-14 text-center shadow-xl flex flex-col items-center justify-center space-y-8 bg-purple-950 group"
         >
           {/* Background Image backdrop */}
           <div className="absolute inset-0 z-0 pointer-events-none">

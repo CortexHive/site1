@@ -121,7 +121,7 @@ const jsonLd = {
 
 export default function SaasDevelopmentPage() {
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -131,9 +131,9 @@ export default function SaasDevelopmentPage() {
         {/* Hero */}
         <div className="text-center max-w-4xl mx-auto space-y-5">
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#64748B]">
-            <Link href="/" className="hover:text-[#14243A] transition-colors">Home</Link>
+            <Link href="/" className="hover:text-[#0C4A6E] transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-[#14243A] font-semibold">SaaS Development</span>
+            <span className="text-[#0C4A6E] font-semibold">SaaS Development</span>
           </nav>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider">
@@ -141,7 +141,7 @@ export default function SaasDevelopmentPage() {
             <span>SaaS &amp; Digital Product Development UK</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#0C4A6E] tracking-tight leading-[1.1]">
             From SaaS Concept to Working Digital Product.
           </h1>
 
@@ -152,14 +152,14 @@ export default function SaasDevelopmentPage() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 pt-2">
             <a
               href="#quote-form"
-              className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#14243A] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
+              className="px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-[#0C4A6E] text-white font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs"
             >
               <span>Scope Your SaaS Project</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <Link
               href="/our-products"
-              className="px-7 py-3.5 rounded-xl bg-white hover:bg-[#F5F8FC] border border-slate-300 text-[#14243A] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
+              className="px-7 py-3.5 rounded-xl bg-white hover:bg-[#F5F8FC] border border-slate-300 text-[#0C4A6E] font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>View Our Own SaaS Products</span>
             </Link>
@@ -170,7 +170,7 @@ export default function SaasDevelopmentPage() {
         <section className="bg-[#F8FAFD] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] space-y-8">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">The Challenge</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] mt-1">
               Building a Reliable SaaS Platform Takes More Than a Template
             </h2>
           </div>
@@ -178,7 +178,7 @@ export default function SaasDevelopmentPage() {
             {PROBLEMS.map((p) => (
               <div key={p.title} className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-2">
                 <AlertCircle className="w-5 h-5 text-blue-600" />
-                <h3 className="text-base font-bold text-[#14243A]">{p.title}</h3>
+                <h3 className="text-base font-bold text-[#0C4A6E]">{p.title}</h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{p.desc}</p>
               </div>
             ))}
@@ -189,7 +189,7 @@ export default function SaasDevelopmentPage() {
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">What We Deliver</span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#14243A] mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0C4A6E] mt-1">
               End-to-End SaaS Architecture
             </h2>
           </div>
@@ -201,7 +201,7 @@ export default function SaasDevelopmentPage() {
                   <div className="w-10 h-10 rounded-xl bg-white border border-[#E2E8F0] text-blue-600 flex items-center justify-center shadow-2xs">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-[#14243A]">{f.title}</h3>
+                  <h3 className="text-base font-bold text-[#0C4A6E]">{f.title}</h3>
                   <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{f.desc}</p>
                 </div>
               );
@@ -213,15 +213,15 @@ export default function SaasDevelopmentPage() {
         <section className="bg-[#F5F8FC] rounded-3xl p-6 sm:p-10 border border-[#E2E8F0] space-y-6">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-wider text-blue-600">Real SaaS Proof</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] mt-1">
               SaaS Products Developed by CortexHive
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-[#14243A]">MarkScheme</h3>
-                <a href="https://www.markscheme.co.uk/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-[#14243A]">
+                <h3 className="text-base font-bold text-[#0C4A6E]">MarkScheme</h3>
+                <a href="https://www.markscheme.co.uk/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-[#0C4A6E]">
                   <ExternalLink className="w-4 h-4" />
                 </a>
               </div>
@@ -230,13 +230,13 @@ export default function SaasDevelopmentPage() {
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-2">
-              <h3 className="text-base font-bold text-[#14243A]">AuraPDF</h3>
+              <h3 className="text-base font-bold text-[#0C4A6E]">AuraPDF</h3>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 PDF and document productivity software product with client-side viewing, digital signatures and redaction tools.
               </p>
             </div>
             <div className="bg-white rounded-2xl p-6 border border-[#E2E8F0] space-y-2">
-              <h3 className="text-base font-bold text-[#14243A]">Rydigo</h3>
+              <h3 className="text-base font-bold text-[#0C4A6E]">Rydigo</h3>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                 Digital platform for private hire drivers combining community channels and practical driver tools.
               </p>
@@ -246,13 +246,13 @@ export default function SaasDevelopmentPage() {
 
         {/* FAQs */}
         <section className="max-w-4xl mx-auto space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#14243A] text-center">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E] text-center">
             SaaS Development FAQs
           </h2>
           <div className="space-y-3">
             {FAQS.map((faq) => (
               <div key={faq.q} className="p-5 rounded-2xl bg-[#F8FAFD] border border-[#E2E8F0]">
-                <h3 className="text-sm sm:text-base font-bold text-[#14243A] mb-1.5">{faq.q}</h3>
+                <h3 className="text-sm sm:text-base font-bold text-[#0C4A6E] mb-1.5">{faq.q}</h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">{faq.a}</p>
               </div>
             ))}

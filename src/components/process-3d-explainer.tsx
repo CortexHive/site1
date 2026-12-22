@@ -498,10 +498,10 @@ export default function Process3DExplainer({
   const current = PROCESS_EXPLAINER_STEPS[activeStep] || PROCESS_EXPLAINER_STEPS[0];
 
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#07162B] via-[#0E2A4F] to-[#040D1B] border border-[#143A6B]/30 shadow-editorial">
+    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#075985] border border-[#143A6B]/30 shadow-editorial">
       {/* Top Cinema Header */}
       <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#051122]/85 backdrop-blur-md border border-[#C69B3A]/40 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4E3B2]">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#075985]/85 backdrop-blur-md border border-[#C69B3A]/40 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F4E3B2]">
           <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse" />
           <span>3D Process Explainer • 4 Steps</span>
         </div>
@@ -510,7 +510,7 @@ export default function Process3DExplainer({
           type="button"
           onClick={() => setIsPlaying((p) => !p)}
           aria-label={isPlaying ? "Pause 3D process explainer" : "Play 3D process explainer"}
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#051122]/85 hover:bg-[#143A6B] backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold transition-colors cursor-pointer"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#075985]/85 hover:bg-[#143A6B] backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold transition-colors cursor-pointer"
         >
           {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
           <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -533,7 +533,7 @@ export default function Process3DExplainer({
       </div>
 
       {/* Bottom 4-Step Progress Bar */}
-      <div className="relative z-20 bg-[#051122]/92 backdrop-blur-md border-t border-white/10 p-4">
+      <div className="relative z-20 bg-[#075985]/92 backdrop-blur-md border-t border-white/10 p-4">
         <div className="flex items-center justify-between gap-2 mb-3">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D4AF37]">

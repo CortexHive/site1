@@ -260,7 +260,7 @@ export default function PricingPackages() {
 
         {/* Luxury Bespoke Software & AI Commission Banner */}
         <Reveal3D delay={0.1}>
-          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B0D12] via-[#131824] to-[#0B0D12] border border-white/10 shadow-editorial">
+          <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B0D12] via-[#164E63] to-[#0B0D12] border border-white/10 shadow-editorial">
           {/* Top Brushed Gold Accent Hairline */}
           <div
             aria-hidden="true"

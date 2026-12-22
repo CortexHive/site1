@@ -307,7 +307,7 @@ function makeSaasDashboardTexture(): THREE.CanvasTexture {
   canvas.height = 640;
   const ctx = canvas.getContext("2d");
   if (ctx) {
-    ctx.fillStyle = "#07162B";
+    ctx.fillStyle = "#0369A1";
     ctx.fillRect(0, 0, 1024, 640);
 
     // Header strip
@@ -856,10 +856,10 @@ export default function Hero3DExplainer({
   const current = HERO_EXPLAINER_CHAPTERS[activeChapter] || HERO_EXPLAINER_CHAPTERS[0];
 
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#07162B] via-[#0E2A4F] to-[#040D1B] border border-[#0A1628]/15 shadow-editorial">
+    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#075985] border border-[#0A1628]/15 shadow-editorial">
       {/* Top Cinema HUD */}
       <div className="absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between pointer-events-none">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#051122]/80 backdrop-blur-md border border-[#C69B3A]/35 text-[10.5px] font-mono font-medium uppercase tracking-[0.14em] text-[#F4E3B2]">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#075985]/80 backdrop-blur-md border border-[#C69B3A]/35 text-[10.5px] font-mono font-medium uppercase tracking-[0.14em] text-[#F4E3B2]">
           <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse" />
           <span>Interactive 3D Studio Reel</span>
         </div>
@@ -868,7 +868,7 @@ export default function Hero3DExplainer({
           type="button"
           onClick={() => setIsPlaying((prev) => !prev)}
           aria-label={isPlaying ? "Pause 3D explainer" : "Play 3D explainer"}
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#051122]/80 hover:bg-[#143A6B] backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold transition-colors cursor-pointer"
+          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#075985]/80 hover:bg-[#143A6B] backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold transition-colors cursor-pointer"
         >
           {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
           <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -891,7 +891,7 @@ export default function Hero3DExplainer({
       </div>
 
       {/* Bottom Synced Explainer Overlay & Chapter Switcher */}
-      <div className="relative z-20 bg-[#051122]/92 backdrop-blur-md border-t border-white/10 p-4 sm:p-5">
+      <div className="relative z-20 bg-[#075985]/92 backdrop-blur-md border-t border-white/10 p-4 sm:p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
           <div>
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37] block">

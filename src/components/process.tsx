@@ -44,7 +44,7 @@ export default function Process() {
   return (
     <section
       id="how-it-works"
-      className="py-14 sm:py-20 bg-white border-b border-black/[0.06]"
+      className="py-14 sm:py-14 bg-white border-b border-black/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal3D className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 mb-8 border-b border-black/[0.06]">

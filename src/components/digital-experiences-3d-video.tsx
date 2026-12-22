@@ -369,8 +369,8 @@ export default function DigitalExperiences3DVideo() {
   }, []);
 
   return (
-    <div className="relative w-full h-full min-h-[340px] sm:min-h-[420px] rounded-xl overflow-hidden bg-gradient-to-br from-[#07162B] via-[#0E2A4F] to-[#040D1B] border border-[#0A1628]/15">
-      <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#051122]/80 backdrop-blur-md border border-[#C69B3A]/40 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4E3B2]">
+    <div className="relative w-full h-full min-h-[340px] sm:min-h-[420px] rounded-xl overflow-hidden bg-gradient-to-br from-[#0369A1] via-[#0284C7] to-[#075985] border border-[#0A1628]/15">
+      <div className="absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#075985]/80 backdrop-blur-md border border-[#C69B3A]/40 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F4E3B2]">
         <span className="w-2 h-2 rounded-full bg-[#3B82F6] animate-pulse" />
         <span>Live 3D Digital Experiences Reel</span>
       </div>
@@ -383,7 +383,7 @@ export default function DigitalExperiences3DVideo() {
         <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
       )}
 
-      <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#051122]/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-blue-100/85">
+      <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-[#075985]/85 backdrop-blur-md border border-white/10 font-mono text-[10px] text-blue-100/85">
         <span>Desktop + Tablet + Mobile 3D Stage</span>
         <span className="text-[#D4AF37] font-semibold">Core Web Vitals 99</span>
       </div>

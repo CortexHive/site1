@@ -136,8 +136,8 @@ export default function Sector3dShowcase({
                 onClick={() => setDevice("desktop")}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   device === "desktop"
-                    ? "bg-white text-[#14243A] shadow-2xs border border-slate-200"
-                    : "text-[#64748B] hover:text-[#14243A]"
+                    ? "bg-white text-[#0C4A6E] shadow-2xs border border-slate-200"
+                    : "text-[#64748B] hover:text-[#0C4A6E]"
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -148,8 +148,8 @@ export default function Sector3dShowcase({
                 onClick={() => setDevice("mobile")}
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   device === "mobile"
-                    ? "bg-white text-[#14243A] shadow-2xs border border-slate-200"
-                    : "text-[#64748B] hover:text-[#14243A]"
+                    ? "bg-white text-[#0C4A6E] shadow-2xs border border-slate-200"
+                    : "text-[#64748B] hover:text-[#0C4A6E]"
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" />
@@ -161,7 +161,7 @@ export default function Sector3dShowcase({
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   enable3d
                     ? "bg-blue-50 text-blue-700 border border-blue-200"
-                    : "text-[#64748B] hover:text-[#14243A]"
+                    : "text-[#64748B] hover:text-[#0C4A6E]"
                 }`}
                 title="Tilt the preview"
               >
@@ -192,7 +192,7 @@ export default function Sector3dShowcase({
                 <Link
                   href={`/demos/${sector.slug}`}
                   onClick={onCloseModal}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-[#14243A]"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-[#0C4A6E]"
                 >
                   <span>Full Page</span>
                   <ExternalLink className="w-3 h-3" />
@@ -219,7 +219,7 @@ export default function Sector3dShowcase({
               }}
               className={`bg-white border border-slate-200 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.2)] overflow-hidden transition-all duration-300 ${
                 device === "mobile"
-                  ? "w-[min(320px,100%)] rounded-[28px] border-[6px] border-[#14243A]"
+                  ? "w-[min(320px,100%)] rounded-[28px] border-[6px] border-[#0C4A6E]"
                   : "w-full rounded-2xl"
               }`}
             >
@@ -239,7 +239,7 @@ export default function Sector3dShowcase({
                   </span>
                 </div>
               ) : (
-                <div className="bg-[#14243A] text-white px-4 py-2 flex items-center justify-between text-[10px] font-semibold">
+                <div className="bg-[#0C4A6E] text-white px-4 py-2 flex items-center justify-between text-[10px] font-semibold">
                   <span>09:41</span>
                   <span className="w-16 h-3 rounded-full bg-slate-800 inline-block" />
                   <span>5G</span>
@@ -287,7 +287,7 @@ export default function Sector3dShowcase({
                         {sector.sampleBrand.slice(0, 1)}
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs font-extrabold text-[#14243A] leading-tight">
+                        <div className="text-xs font-extrabold text-[#0C4A6E] leading-tight">
                           {sector.sampleBrand}
                         </div>
                         <div className="text-[10px] text-slate-500 flex items-center gap-1">
@@ -360,7 +360,7 @@ export default function Sector3dShowcase({
                           key={srv.name}
                           className="p-2.5 rounded-lg bg-[#F8FAFD] border border-slate-200/80"
                         >
-                          <div className="text-[11px] font-bold text-[#14243A]">
+                          <div className="text-[11px] font-bold text-[#0C4A6E]">
                             {srv.name}
                           </div>
                           <div className="text-[10px] text-slate-500 leading-snug mt-0.5">
@@ -374,7 +374,7 @@ export default function Sector3dShowcase({
                       {sector.trustPoints.map((tp) => (
                         <span
                           key={tp}
-                          className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-[#14243A]"
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-[#0C4A6E]"
                         >
                           <CheckCircle2 className="w-2.5 h-2.5 text-blue-600" />
                           {tp}
@@ -387,7 +387,7 @@ export default function Sector3dShowcase({
                 {/* 3. 24/7 AI Receptionist Live Banner */}
                 <div
                   onClick={() => setActiveFeature("ai-receptionist")}
-                  className={`p-3 rounded-xl bg-[#14243A] text-white border transition-all cursor-pointer flex items-start gap-2.5 ${highlightRing(
+                  className={`p-3 rounded-xl bg-[#0C4A6E] text-white border transition-all cursor-pointer flex items-start gap-2.5 ${highlightRing(
                     "ai-receptionist"
                   )}`}
                 >
@@ -440,7 +440,7 @@ export default function Sector3dShowcase({
                   )}`}
                 >
                   <Zap className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
-                  <span className="text-[10px] font-medium text-[#14243A]">
+                  <span className="text-[10px] font-medium text-[#0C4A6E]">
                     <strong>Follow-ups handled:</strong> {sector.automationPreview}
                   </span>
                 </div>
@@ -450,7 +450,7 @@ export default function Sector3dShowcase({
 
           <p className="text-[11px] text-[#64748B] text-center">
             Tap any part of the sample — or pick from the list — to see what each bit does for{" "}
-            <strong className="text-[#14243A]">{sector.sectorName}</strong>.
+            <strong className="text-[#0C4A6E]">{sector.sectorName}</strong>.
           </p>
         </div>
 
@@ -460,7 +460,7 @@ export default function Sector3dShowcase({
             <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
               What we set up for {sector.sectorName}
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#14243A] tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0C4A6E] tracking-tight">
               Tap one to see it on the sample.
             </h3>
           </div>
@@ -492,7 +492,7 @@ export default function Sector3dShowcase({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs sm:text-sm font-bold text-[#14243A]">
+                      <span className="text-xs sm:text-sm font-bold text-[#0C4A6E]">
                         {srv.title}
                       </span>
                       <span
@@ -531,7 +531,7 @@ export default function Sector3dShowcase({
             <Link
               href="/pricing"
               onClick={onCloseModal}
-              className="w-full px-6 py-3 rounded-xl bg-white hover:bg-[#F8FAFD] border border-slate-300 text-[#14243A] font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors"
+              className="w-full px-6 py-3 rounded-xl bg-white hover:bg-[#F8FAFD] border border-slate-300 text-[#0C4A6E] font-semibold text-xs inline-flex items-center justify-center gap-2 transition-colors"
             >
               <span>See website prices — from £99</span>
             </Link>

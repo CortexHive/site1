@@ -47,8 +47,8 @@ Real Projects:
 - AuraPDF: Offline-first client-side PDF productivity software.
 
 Contact Options:
-- WhatsApp Direct Chat: +44 7950 501323 (link: https://wa.me/447950501323?text=Hi%20CortexHive%2C%20I%20would%20like%20to%20discuss%20a%20project.)
-- Telephone: 07950 501323 (call: +447950501323)
+- WhatsApp: use the WhatsApp button/link only, never display the number (link: https://wa.me/447950501323?text=Hi%20CortexHive%2C%20I%20would%20like%20to%20discuss%20a%20project.)
+- Telephone: offer the call button/link only, never display the number
 - Email: info@cortexhive.co.uk
 - If the user asks to speak on WhatsApp or contact directly, immediately provide the WhatsApp phone number and direct link.
 
@@ -278,7 +278,7 @@ function handleFallbackSimulation(messages: MessageItem[]) {
   const count = userMessages.length;
 
   if (lastMessage.includes("whatsapp") || lastMessage.includes("phone") || lastMessage.includes("call") || lastMessage.includes("contact")) {
-    reply = "You can call us directly on **07950 501323**, message us on WhatsApp at **+44 7950 501323** ([Open WhatsApp Chat](https://wa.me/447950501323?text=Hi%20CortexHive%2C%20I%20would%20like%20to%20discuss%20a%20project.)) or email **info@cortexhive.co.uk**.\n\nAlternatively, tell me what you're looking to build right here and I'll log your requirements!";
+    reply = "You can call the team, message us on WhatsApp ([Open WhatsApp Chat](https://wa.me/447950501323?text=Hi%20CortexHive%2C%20I%20would%20like%20to%20discuss%20a%20project.)) or email **info@cortexhive.co.uk**.\n\nAlternatively, tell me what you're looking to build right here and I'll log your requirements!";
   } else if (lastMessage.includes("trades") || lastMessage.includes("plumber") || lastMessage.includes("builder")) {
     reply = "We engineer dedicated commercial web platforms and 24/7 AI Voice Receptionists for UK contractors, trades, and local businesses. Would you like to discuss your requirements?";
   } else if (lastMessage.includes("receptionist") || lastMessage.includes("answering") || lastMessage.includes("voice")) {

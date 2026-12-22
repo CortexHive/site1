@@ -1,2 +1,70 @@
-import Link from "next/link";export const metadata={title:"Our work — CortexHive",description:"Products and websites built by the CortexHive team."};
-export default function Page(){return <><section className="bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white"><div className="mx-auto max-w-7xl px-5 py-16 lg:px-8"><svg viewBox="0 0 520 70" className="mb-6 w-64" aria-hidden="true"><path d="M10 55 C130 5 250 75 380 25 S490 15 512 35" fill="none" stroke="#a5f3fc" strokeWidth="7" strokeLinecap="round"/><circle cx="45" cy="42" r="16" fill="#fff"/><circle cx="260" cy="42" r="16" fill="#cffafe"/><circle cx="475" cy="28" r="16" fill="#dcfce7"/></svg><h1 className="max-w-3xl text-5xl font-extrabold leading-tight text-white">Our work</h1><p className="mt-4 max-w-2xl text-lg leading-8 text-blue-50">Products and websites built by the CortexHive team.</p><p className="mt-6 text-2xl font-extrabold">Built to be used</p><div className="mt-8 flex flex-wrap gap-3"><a href="https://wa.me/447950501323" className="rounded-full bg-white px-6 py-3 font-bold text-blue-700">WhatsApp 07950 501323</a><Link href="/contact" className="rounded-full border border-white/60 px-6 py-3 font-bold text-white">Free consultation</Link></div></div></section><section className="bg-cyan-50 py-14"><div className="mx-auto max-w-7xl px-5 lg:px-8"><ul className="grid gap-4 md:grid-cols-3 lg:grid-cols-5"><li className="rounded-2xl bg-white p-5 font-semibold text-slate-900 shadow-sm">MarkScheme — 11+ practice platform</li><li className="rounded-2xl bg-white p-5 font-semibold text-slate-900 shadow-sm">Alphaflex — tools & digital products</li><li className="rounded-2xl bg-white p-5 font-semibold text-slate-900 shadow-sm">Fuel & EV finder — live UK tool</li><li className="rounded-2xl bg-white p-5 font-semibold text-slate-900 shadow-sm">AuraPDF — private PDF tools</li><li className="rounded-2xl bg-white p-5 font-semibold text-slate-900 shadow-sm">Websites for trades & local businesses</li></ul><div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-slate-950 p-8 text-white"><div><h2 className="text-2xl font-extrabold text-white">Ready when you are.</h2><p className="text-slate-300">info@cortexhive.co.uk · 07950 501323</p></div><a href="tel:+447950501323" className="rounded-full bg-white px-6 py-3 font-bold text-slate-950">Call the team</a></div></div></section></>}
+import { Metadata } from "next";
+import Link from "next/link";
+import Portfolio from "@/components/portfolio";
+import LeadForm from "@/components/lead-form";
+import { ArrowRight } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "Portfolio & Case Studies — Real Products & Client Work | CortexHive",
+  description:
+    "Explore CortexHive's portfolio of digital products and client projects including MarkScheme, AuraPDF, Rydigo, Skyview and EV Trade Show.",
+  alternates: {
+    canonical: "https://cortexhive.co.uk/portfolio",
+  },
+  openGraph: {
+    title: "Portfolio & Case Studies | CortexHive UK",
+    description:
+      "Real digital products and client websites developed by CortexHive.",
+    url: "https://cortexhive.co.uk/portfolio",
+  },
+};
+
+export default function PortfolioPage() {
+  return (
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#64748B]">
+            <Link href="/" className="hover:text-[#0C4A6E] transition-colors">Home</Link>
+            <span>/</span>
+            <span className="text-[#0C4A6E] font-semibold">Portfolio</span>
+          </nav>
+
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider">
+            Case Studies &amp; Product Proof
+          </div>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0C4A6E] tracking-tight">
+            Built, Not Just Promised.
+          </h1>
+          <p className="text-sm sm:text-lg text-[#475569] leading-relaxed">
+            Explore our owned digital products (MarkScheme, AuraPDF and Rydigo) alongside client and platform work (Skyview and EV Trade Show).
+          </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-[#0C4A6E] text-white font-semibold text-xs sm:text-sm shadow-xs transition-colors"
+            >
+              <span>Start Your Project</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href={SITE_CONFIG.getWhatsAppLink("consultation")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F5F8FC] border border-slate-300 text-[#0C4A6E] font-semibold text-xs sm:text-sm transition-colors"
+            >
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-10">
+        <Portfolio />
+      </div>
+
+      <LeadForm />
+    </div>
+  );
+}

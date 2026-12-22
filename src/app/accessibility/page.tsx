@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 
 export default function AccessibilityPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFD] text-[#475569] pt-28 pb-20 px-4 sm:px-6">
+    <div className="min-h-screen bg-[#F8FAFD] text-[#475569] pt-24 pb-14 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto bg-white border border-[#E2E8F0] rounded-2xl p-6 sm:p-10 shadow-subtle space-y-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-blue-600 hover:text-[#14243A] text-xs uppercase tracking-wider font-bold transition-colors"
+          className="inline-flex items-center gap-2 text-blue-600 hover:text-[#0C4A6E] text-xs uppercase tracking-wider font-bold transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
@@ -28,7 +28,7 @@ export default function AccessibilityPage() {
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Digital Inclusion</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#14243A] tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0C4A6E] tracking-tight">
             Accessibility Statement
           </h1>
           <p className="text-[#64748B] text-xs">Last updated: November 2026</p>
@@ -36,14 +36,14 @@ export default function AccessibilityPage() {
 
         <div className="space-y-6 text-xs sm:text-sm text-[#475569] leading-relaxed">
           <section className="space-y-2">
-            <h2 className="text-base font-bold text-[#14243A]">Our Commitment</h2>
+            <h2 className="text-base font-bold text-[#0C4A6E]">Our Commitment</h2>
             <p>
               CortexHive is committed to ensuring digital accessibility for people of all abilities. We continually improve the user experience for everyone and apply relevant accessibility standards across our website and digital products.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-bold text-[#14243A]">Conformance Standard</h2>
+            <h2 className="text-base font-bold text-[#0C4A6E]">Conformance Standard</h2>
             <p>
               We aim to adhere to the Web Content Accessibility Guidelines (WCAG 2.1) Level AA:
             </p>
@@ -56,11 +56,11 @@ export default function AccessibilityPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="text-base font-bold text-[#14243A]">Feedback &amp; Contact</h2>
+            <h2 className="text-base font-bold text-[#0C4A6E]">Feedback &amp; Contact</h2>
             <p>
               If you experience any difficulty accessing content or functionality on cortexhive.co.uk, please contact us:
             </p>
-            <p className="font-semibold text-[#14243A]">
+            <p className="font-semibold text-[#0C4A6E]">
               Email:{" "}
               <a href="mailto:info@cortexhive.co.uk" className="text-blue-600 hover:underline">
                 info@cortexhive.co.uk

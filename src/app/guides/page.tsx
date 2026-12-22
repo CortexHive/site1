@@ -30,7 +30,7 @@ const breadcrumbJsonLd = {
 
 export default function GuidesIndexPage() {
   return (
-    <div className="bg-white min-h-screen text-[#475569] pt-28 pb-20">
+    <div className="bg-white min-h-screen text-[#475569] pt-24 pb-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -40,11 +40,11 @@ export default function GuidesIndexPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-xs text-[#64748B]">
-            <Link href="/" className="hover:text-[#14243A] transition-colors">
+            <Link href="/" className="hover:text-[#0C4A6E] transition-colors">
               Home
             </Link>
             <span>/</span>
-            <span className="text-[#14243A] font-semibold">UK Business Guides</span>
+            <span className="text-[#0C4A6E] font-semibold">UK Business Guides</span>
           </nav>
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5F8FC] border border-[#E2E8F0] text-xs font-bold text-blue-600 uppercase tracking-wider">
@@ -52,7 +52,7 @@ export default function GuidesIndexPage() {
             <span>Practical UK Insights</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#14243A] tracking-tight leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#0C4A6E] tracking-tight leading-[1.1]">
             Practical Guides for UK Small Businesses.
           </h1>
 
@@ -79,7 +79,7 @@ export default function GuidesIndexPage() {
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-extrabold text-[#14243A] tracking-tight leading-snug group-hover:text-blue-600 transition-colors">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0C4A6E] tracking-tight leading-snug group-hover:text-blue-600 transition-colors">
                   <Link href={`/guides/${guide.slug}`}>{guide.title}</Link>
                 </h2>
 
@@ -100,7 +100,7 @@ export default function GuidesIndexPage() {
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-[#14243A] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-[#0C4A6E] transition-colors"
                 >
                   <span>Read Full Guide</span>
                   <ArrowRight className="w-4 h-4" />
