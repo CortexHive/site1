@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import ChatbotWidget from "@/components/chatbot-widget";
-import ScrollToTop from "@/components/scroll-to-top";
-import FloatingWhatsApp from "@/components/floating-whatsapp";
-import StickyMobileCta from "@/components/sticky-mobile-cta";
-import ConsultationModal from "@/components/consultation-modal";
-import { ScrollProgressBar } from "@/components/motion-primitives";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -16,12 +10,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "CortexHive — Websites, AI & Software UK",
@@ -210,18 +198,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${plusJakartaSans.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#525866] antialiased min-h-screen flex flex-col justify-between selection:bg-[#0B0D12] selection:text-white overflow-x-hidden pb-[76px] sm:pb-0`}
-      >
-        <ScrollProgressBar />
+      <body className={`${plusJakartaSans.variable} font-sans bg-white text-slate-700 antialiased`}>
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
-        <ConsultationModal />
-        <ChatbotWidget />
-        <FloatingWhatsApp />
-        <StickyMobileCta />
-        <ScrollToTop />
       </body>
     </html>
   );

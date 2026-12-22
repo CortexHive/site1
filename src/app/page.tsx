@@ -1,65 +1,11 @@
-import { Metadata } from "next";
-import Hero from "@/components/hero";
-import PricingPackages from "@/components/pricing-packages";
-import HomeAiReceptionistSpotlight from "@/components/home-ai-receptionist-spotlight";
-import ServiceDivisions from "@/components/service-divisions";
-import Portfolio from "@/components/portfolio";
-import About from "@/components/about";
-import Process from "@/components/process";
-import HomeFaq from "@/components/home-faq";
-import FinalCta from "@/components/final-cta";
-import LeadForm from "@/components/lead-form";
-
-export const metadata: Metadata = {
-  title: "CortexHive — AI Receptionists & Websites for UK Trades",
-  description:
-    "Never miss a job because you missed a call. 24/7 British AI receptionists, websites from £99 & custom software for UK trades.",
-  alternates: {
-    canonical: "https://cortexhive.co.uk",
-  },
-  openGraph: {
-    title: "CortexHive — AI Receptionists & Websites for UK Trades",
-    description:
-      "Never miss a job because you missed a call. 24/7 British AI receptionists, websites from £99 & custom software for UK trades.",
-    url: "https://cortexhive.co.uk",
-    siteName: "CortexHive",
-    locale: "en_GB",
-    type: "website",
-  },
-};
-
-export default function Home() {
-  return (
-    <>
-      {/* Sections 1 & 2: Hero + Trust & Core Capabilities */}
-      <Hero />
-
-      {/* Section 3: AI Receptionist */}
-      <HomeAiReceptionistSpotlight />
-
-      {/* Section 4: Website Design for Small Businesses (£99 / £349 / £699) */}
-      <PricingPackages />
-
-      {/* Sections 5 & 6: AI Automation + Custom Software & SaaS Development */}
-      <ServiceDivisions />
-
-      {/* Section 7: Our Products & Portfolio (MarkScheme, AuraPDF, Rydigo, Skyview) */}
-      <Portfolio homepage />
-
-      {/* Section 8: Why Choose CortexHive */}
-      <About />
-
-      {/* Section 9: How It Works (Discover, Plan, Build, Launch) */}
-      <Process />
-
-      {/* Section 10: FAQ */}
-      <HomeFaq />
-
-      {/* Section 11: Final CTA */}
-      <FinalCta />
-
-      {/* Consultation & Enquiry Form */}
-      <LeadForm />
-    </>
-  );
-}
+import {Metadata} from "next";import Link from "next/link";
+export const metadata:Metadata={title:"CortexHive — AI Receptionists & Websites for UK Trades",description:"Never miss a job because you missed a call. 24/7 British AI receptionists, websites from £99 & custom software for UK trades.",alternates:{canonical:"https://cortexhive.co.uk"}};
+const services=[["Websites that win work","Fast, mobile-first websites for trades and local businesses — clear services, trust, tap-to-call and enquiry forms.","From £99","/website-design"],["AI receptionist, 24/7","Answers on your existing UK number in clear British English, captures name, postcode, job and urgency, then sends you the summary.","Setup from £499","/ai-receptionist"],["Custom software","Booking systems, dashboards, portals and automation built around how your business actually runs.","Scoped quote","/software-development"]];
+const prices=[["Starter","£99","1 page, up to 5 sections, mobile design, contact + WhatsApp, basic SEO."],["Business","£349","Up to 5 pages, enquiry form, service pages, mobile/tablet optimisation."],["Growth","£699","Up to 8 pages, advanced design, one agreed feature/integration, deployment help."]];
+export default function Home(){return <>
+<section className="bg-gradient-to-br from-blue-700 via-blue-600 to-cyan-500 text-white"><div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8 lg:py-24"><div><p className="text-sm font-bold uppercase tracking-[.2em] text-cyan-100">UK digital studio for trades</p><h1 className="mt-4 text-5xl font-extrabold leading-[1.02] tracking-tight text-white lg:text-6xl">Never miss a job because you missed a call.</h1><p className="mt-5 max-w-xl text-lg leading-8 text-blue-50">Professional websites, a 24/7 AI receptionist on your existing number, and software that saves your team hours every week.</p><div className="mt-8 flex flex-wrap gap-3"><Link href="/contact" className="rounded-full bg-white px-6 py-3 font-bold text-blue-700">Book free consultation</Link><a href="https://wa.me/447950501323" className="rounded-full border border-white/60 px-6 py-3 font-bold text-white">WhatsApp 07950 501323</a></div><p className="mt-5 text-sm text-blue-100">Websites from £99 · AI receptionist setup from £499 · UK-wide</p></div><div className="rounded-3xl bg-white p-6 text-slate-900 shadow-2xl [transform:perspective(900px)_rotateY(-4deg)_rotateX(2deg)]"><svg viewBox="0 0 520 90" className="mb-4 w-full" role="img" aria-label="Calls become booked jobs"><defs><linearGradient id="g" x1="0" x2="1"><stop stopColor="#2563eb"/><stop offset="1" stopColor="#06b6d4"/></linearGradient></defs><path d="M20 65 C140 10 240 90 360 35 S480 20 505 45" fill="none" stroke="url(#g)" strokeWidth="7" strokeLinecap="round"/><circle cx="55" cy="52" r="24" fill="#dbeafe"/><text x="55" y="60" textAnchor="middle" fontSize="24">☎</text><circle cx="260" cy="55" r="24" fill="#cffafe"/><text x="260" y="63" textAnchor="middle" fontSize="22">AI</text><circle cx="465" cy="42" r="24" fill="#dcfce7"/><text x="465" y="51" textAnchor="middle" fontSize="24">✓</text></svg><p className="text-xs font-bold uppercase tracking-widest text-blue-600">Live enquiry example</p><div className="mt-5 space-y-3 text-sm"><p className="rounded-2xl bg-slate-100 p-4"><b>Caller:</b> “My boiler has stopped working. Can someone come today?”</p><p className="rounded-2xl bg-blue-600 p-4 text-white"><b>CortexHive receptionist:</b> “Of course. Can I take your name, postcode and best callback number?”</p><p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><b>Sent to you:</b> Urgent boiler job · postcode captured · callback number verified.</p></div></div></div></section>
+<section className="mx-auto max-w-7xl px-5 py-14 lg:px-8"><h2 className="text-3xl font-extrabold text-slate-950 lg:text-4xl">What we build</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{services.map(s=><article key={s[0]} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"><h3 className="text-xl font-extrabold text-slate-950">{s[0]}</h3><p className="mt-3 leading-7 text-slate-600">{s[1]}</p><p className="mt-5 font-extrabold text-blue-700">{s[2]}</p><Link className="mt-3 inline-block font-bold text-slate-950 underline" href={s[3]}>See how it works →</Link></article>)}</div></section>
+<section className="bg-slate-950 py-14 text-white"><div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-3 lg:px-8">{[["Answer every call","Evenings, weekends and while you are on the tools."],["Capture the job","Name, postcode, urgency and callback — no voicemail archaeology."],["Get the summary","Straight to WhatsApp or email so you can respond fast."]].map(x=><div key={x[0]}><h3 className="text-xl font-extrabold text-white">{x[0]}</h3><p className="mt-2 leading-7 text-slate-300">{x[1]}</p></div>)}</div></section>
+<section className="mx-auto max-w-7xl px-5 py-14 lg:px-8"><div className="flex flex-wrap items-end justify-between gap-4"><div><h2 className="text-3xl font-extrabold text-slate-950 lg:text-4xl">Website packages</h2><p className="mt-2 text-slate-600">Clear starting prices. No bloated templates, no slow placeholders.</p></div><Link href="/pricing" className="font-bold text-blue-700">Compare packages →</Link></div><div className="mt-8 grid gap-5 md:grid-cols-3">{prices.map((p,i)=><article key={p[0]} className={`rounded-3xl p-7 ${i==1?"bg-blue-600 text-white shadow-xl":"border border-slate-200 bg-white"}`}><h3 className={`font-bold ${i==1?"text-white":"text-slate-950"}`}>{p[0]}</h3><p className="mt-3 text-4xl font-extrabold">{p[1]}</p><p className={`mt-3 leading-7 ${i==1?"text-blue-50":"text-slate-600"}`}>{p[2]}</p><Link href="/contact" className={`mt-6 inline-block rounded-full px-5 py-2.5 font-bold ${i==1?"bg-white text-blue-700":"bg-slate-950 text-white"}`}>Start with {p[0]}</Link></article>)}</div></section>
+<section className="bg-cyan-50 py-14"><div className="mx-auto max-w-7xl px-5 lg:px-8"><h2 className="text-3xl font-extrabold text-slate-950">How it works</h2><ol className="mt-8 grid gap-5 md:grid-cols-4">{["Tell us the outcome","We plan and quote clearly","Our team builds and tests","Launch, measure, improve"].map((x,i)=><li key={x} className="rounded-3xl bg-white p-6"><span className="text-sm font-extrabold text-blue-600">0{i+1}</span><p className="mt-2 font-bold text-slate-950">{x}</p></li>)}</ol><div className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-slate-950 p-8 text-white"><div><h2 className="text-2xl font-extrabold text-white">Ready to stop missing enquiries?</h2><p className="mt-1 text-slate-300">Talk to the CortexHive team today.</p></div><div className="flex gap-3"><a className="rounded-full bg-white px-6 py-3 font-bold text-slate-950" href="tel:+447950501323">Call 07950 501323</a><Link className="rounded-full bg-blue-600 px-6 py-3 font-bold text-white" href="/contact">Contact us</Link></div></div></div></section>
+</>}
